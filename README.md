@@ -1,0 +1,27 @@
+# Mnimi
+
+Mnimi is a local, speech-oriented lossless audio codec written in Rust. It archives integer PCM WAV as `.mnimi` and restores the complete original file byte for byte, including unknown RIFF chunks, padding, and trailing bytes.
+
+## Build and run
+
+```sh
+cargo build --release --locked
+cargo run --release --locked -- compress recording.wav
+cargo run --release --locked -- verify recording.mnimi
+cargo run --release --locked -- inspect recording.mnimi
+cargo run --release --locked -- decompress recording.mnimi -o restored.wav
+```
+
+The release executable is `target/release/mnimi` or `target/release/mnimi.exe`. Compress finalized recordings. Encoding verifies the staged archive before publishing it. Restore checks the original length and whole-file SHA-256 before publishing the output. Mnimi requires a new output path and keeps the source. Abrupt process termination can leave a hidden-style `.mnimi-*.tmp` staging file.
+
+## Input support
+
+- Little-endian RIFF/WAVE integer PCM with 8, 16, 24, or 32 bits per sample and 1–32 interleaved channels, including PCM WAVE_FORMAT_EXTENSIBLE.
+- Float WAV, RF64, already-compressed audio and other formats require explicit verbatim storage with `compress --store`. This mode adds archive overhead. To retain the original extension, supply an explicit output when restoring a verbatim archive.
+- The codec uses fixed-size frame blocks, integer predictors, Rice-coded residuals, and raw blocks when coding would expand the block. Compression and verification stream over the file with bounded buffers. Highly unpredictable input can still grow because of archive framing.
+
+Use `compress --adaptive` to try shorter blocks where they save bytes. The archive format and decoder are unchanged.
+
+The optional [Google Drive archive workflow](docs/drive-archive.md) batch-compresses finalized WAV recordings, verifies uploads, and restores files by archive ID. The Rust codec and its CLI run offline.
+
+See the [format specification](docs/specification/v1.md), [architecture notes](docs/architecture.md), [codec research](docs/research/meeting-codec-comparison.md), and [benchmark instructions](benchmarks/README.md).

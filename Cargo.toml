@@ -1,0 +1,10 @@
+[package]
+name = "mnimi"
+version = "0.1.0"
+edition = "2024"
+description = "Lossless audio archival with byte-exact WAV restoration"
+license = "MIT"
+
+[dependencies]
+sha2 = "0.10.9"
+tempfile = "3.27.0"

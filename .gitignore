@@ -1,0 +1,5 @@
+/target/
+/benchmarks/results/local/
+/benchmarks/datasets/local/
+*.mnimi
+__pycache__/

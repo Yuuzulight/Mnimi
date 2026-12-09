@@ -1,0 +1,62 @@
+[
+  {
+    "fixture": "librispeech-1688-142285-0007-s16.wav",
+    "codec": "mnimi-fixed",
+    "source_bytes": 225998,
+    "archive_bytes": 142870,
+    "saved_percent": 36.783,
+    "encode_seconds": 0.023449,
+    "decode_seconds": 0.014193,
+    "whole_file_sha256_match": true
+  },
+  {
+    "fixture": "librispeech-1688-142285-0007-s16.wav",
+    "codec": "mnimi-adaptive",
+    "source_bytes": 225998,
+    "archive_bytes": 136069,
+    "saved_percent": 39.792,
+    "encode_seconds": 0.025998,
+    "decode_seconds": 0.013802,
+    "whole_file_sha256_match": true
+  },
+  {
+    "fixture": "librispeech-1688-142285-0007-s16.wav",
+    "codec": "flac-5",
+    "source_bytes": 225998,
+    "archive_bytes": 136538,
+    "saved_percent": 39.584,
+    "encode_seconds": 0.029258,
+    "decode_seconds": 0.029513,
+    "whole_file_sha256_match": true
+  },
+  {
+    "fixture": "librispeech-1688-142285-0007-s16.wav",
+    "codec": "flac-8",
+    "source_bytes": 225998,
+    "archive_bytes": 134039,
+    "saved_percent": 40.69,
+    "encode_seconds": 0.029025,
+    "decode_seconds": 0.029173,
+    "whole_file_sha256_match": true
+  },
+  {
+    "fixture": "librispeech-1688-142285-0007-s16.wav",
+    "codec": "wavpack",
+    "source_bytes": 225998,
+    "archive_bytes": 122940,
+    "saved_percent": 45.601,
+    "encode_seconds": 0.021235,
+    "decode_seconds": 0.016866,
+    "whole_file_sha256_match": true
+  },
+  {
+    "fixture": "librispeech-1688-142285-0007-s16.wav",
+    "codec": "wavpack-high",
+    "source_bytes": 225998,
+    "archive_bytes": 121088,
+    "saved_percent": 46.421,
+    "encode_seconds": 0.018183,
+    "decode_seconds": 0.014965,
+    "whole_file_sha256_match": true
+  }
+]

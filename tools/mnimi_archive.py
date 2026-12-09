@@ -36,7 +36,18 @@ class Storage:
         return self.root + "/" + name
 
     def copy_up(self, path):
-        run(self.rclone, "copyto", "--immutable", "--checksum", "--", str(path), self.object(path.name))
+        destination = self.object(path.name)
+        command = [self.rclone, "lsjson", "--stat", "--", destination]
+        result = subprocess.run(command, capture_output=True, text=True)
+        if result.returncode == 0:
+            if json.loads(result.stdout).get("IsDir"):
+                raise ValueError(f"storage path is a directory: {path.name}")
+            # The caller downloads and verifies existing objects as well as new ones.
+            return
+        if result.returncode not in (3, 4):
+            raise ValueError(f"cannot check destination for {path.name}: {result.stderr.strip()}")
+        run(self.rclone, "copyto", "--ignore-existing", "--immutable", "--checksum",
+            "--", str(path), destination)
 
     def copy_down(self, name, path, *, max_size=None):
         flags = ["--count", str(max_size + 1)] if max_size is not None else []

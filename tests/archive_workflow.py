@@ -50,12 +50,13 @@ def main():
         assert source.read_bytes() == original
 
         archive = storage / (key + ".mnimi")
-        archive.write_bytes(archive.read_bytes() + b"\0")
+        corrupt = archive.read_bytes() + b"\0"
+        archive.write_bytes(corrupt)
         rejected = root / "corrupt.wav"
         invoke("restore", key, "--output", rejected, success=False)
         assert not rejected.exists()
         invoke("batch", source_dir, "--adaptive", success=False)
-        assert archive.read_bytes().endswith(b"\0")
+        assert archive.read_bytes() == corrupt
     print("Passed recursive batch, immutable retry, listing, byte-exact restore, no overwrite and corruption rejection.")
 
 

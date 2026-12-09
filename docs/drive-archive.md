@@ -18,6 +18,12 @@ python tools/mnimi_archive.py --storage mnimi-drive: list
 python tools/mnimi_archive.py --storage mnimi-drive: restore ARCHIVE_ID --output restored.wav
 ```
 
+When the original WAVs are already on Drive, set up a source remote with read access to the recordings folder. Pass a day folder as the input to download each WAV into private temporary storage, then archive it through the same verified workflow.
+
+```text
+python tools/mnimi_archive.py --storage mnimi-drive: batch-remote "meeting-source:2026/day folder"
+```
+
 An absolute local folder can be used as `--storage` to test the same commands without connecting to Drive. Append `--adaptive` to the batch command to opt into extra block search. Changing encoder modes can create a new archive ID for the same source, so use one mode consistently when rerunning a batch.
 
 Run `python tests/archive_workflow.py --mnimi PATH_TO_MNIMI` to exercise the local rclone backend with temporary synthetic recordings.

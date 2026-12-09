@@ -5,7 +5,7 @@ from dataclasses import dataclass
 from hashlib import file_digest, sha256
 import json
 import os
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 import re
 import subprocess
 import sys
@@ -22,7 +22,7 @@ def digest(path):
 
 
 def run(*arguments):
-    return subprocess.run(arguments, check=True, stdout=subprocess.PIPE, text=True).stdout
+    return subprocess.run(arguments, check=True, stdout=subprocess.PIPE, encoding="utf-8").stdout
 
 
 @dataclass(frozen=True)
@@ -38,7 +38,7 @@ class Storage:
     def copy_up(self, path):
         destination = self.object(path.name)
         command = [self.rclone, "lsjson", "--stat", "--", destination]
-        result = subprocess.run(command, capture_output=True, text=True)
+        result = subprocess.run(command, capture_output=True, encoding="utf-8")
         if result.returncode == 0:
             if json.loads(result.stdout).get("IsDir"):
                 raise ValueError(f"storage path is a directory: {path.name}")
@@ -60,6 +60,21 @@ class Storage:
     def ids(self):
         listing = run(self.rclone, "lsf", "--files-only", "--include", "*.json", "--", self.root)
         return sorted({line[:-5] for line in listing.splitlines() if line.endswith(".json") and HEX.fullmatch(line[:-5])})
+
+    def recordings(self):
+        listing = json.loads(run(self.rclone, "lsjson", "--recursive", "--files-only",
+                                 "--ignore-case", "--include", "*.wav", "--", self.root))
+        files = {}
+        for entry in listing:
+            name, size = entry["Path"], entry["Size"]
+            path = PurePosixPath(name)
+            if (path.is_absolute() or ".." in path.parts or "\\" in name
+                    or path.suffix.lower() != ".wav" or type(size) is not int or size <= 0):
+                raise ValueError(f"invalid source recording in storage: {name!r}")
+            if name in files:
+                raise ValueError(f"duplicate source recording path in storage: {name!r}")
+            files[name] = size
+        return sorted(files.items())
 
 
 def key_for(relative_path, archive_hash):
@@ -110,10 +125,9 @@ def publish(storage, source, relative_path, mnimi, workspace, adaptive):
     return entry
 
 
-def batch(storage, directory, mnimi, adaptive):
+def local_recordings(directory):
     if not directory.is_dir():
         raise ValueError("batch input must be a directory")
-    completed = failed = 0
     for base, dirs, names in os.walk(directory, followlinks=False, onerror=fail_walk):
         folder = Path(base)
         dirs[:] = sorted(name for name in dirs if not (folder / name).is_symlink()
@@ -122,15 +136,27 @@ def batch(storage, directory, mnimi, adaptive):
             path = folder / name
             if path.suffix.lower() != ".wav" or path.is_symlink() or not path.is_file():
                 continue
-            try:
-                with tempfile.TemporaryDirectory(prefix="mnimi-archive-") as workspace:
-                    entry = publish(storage, path, path.relative_to(directory).as_posix(),
-                                    mnimi, Path(workspace), adaptive)
-                print(f"{entry['source']}: {entry['source_bytes']} -> {entry['archive_bytes']} bytes | {entry['id']}", flush=True)
-                completed += 1
-            except (OSError, ValueError, subprocess.CalledProcessError) as error:
-                print(f"{path.name}: {error}", file=sys.stderr)
-                failed += 1
+            yield path.relative_to(directory).as_posix(), path
+
+
+def batch(storage, recordings, mnimi, adaptive, source_storage=None):
+    completed = failed = 0
+    for relative_path, source in recordings:
+        try:
+            with tempfile.TemporaryDirectory(prefix="mnimi-archive-") as directory:
+                workspace = Path(directory)
+                if source_storage is not None:
+                    size = source
+                    source = workspace / "source.wav"
+                    source_storage.copy_down(relative_path, source, max_size=size)
+                    if source.stat().st_size != size:
+                        raise ValueError("source recording size changed during download")
+                entry = publish(storage, source, relative_path, mnimi, workspace, adaptive)
+            print(f"{entry['source']}: {entry['source_bytes']} -> {entry['archive_bytes']} bytes | {entry['id']}", flush=True)
+            completed += 1
+        except (OSError, ValueError, subprocess.CalledProcessError) as error:
+            print(f"{relative_path}: {error}", file=sys.stderr)
+            failed += 1
     print(f"{completed} archives verified in storage; {failed} failed")
     return 1 if failed or not completed else 0
 
@@ -191,6 +217,9 @@ def main():
     batch_parser = commands.add_parser("batch", help="Archive every WAV in a folder tree")
     batch_parser.add_argument("directory", type=Path)
     batch_parser.add_argument("--adaptive", action="store_true", help="Try smaller PCM blocks")
+    remote_parser = commands.add_parser("batch-remote", help="Read finalized WAVs from another storage folder")
+    remote_parser.add_argument("source", help="rclone source folder, such as drive:Meetings/2026-12-09")
+    remote_parser.add_argument("--adaptive", action="store_true", help="Try smaller PCM blocks")
     commands.add_parser("list", help="List archive IDs and original relative paths")
     restore_parser = commands.add_parser("restore", help="Download, verify and restore one original WAV")
     restore_parser.add_argument("id")
@@ -201,7 +230,10 @@ def main():
         parser.error("--storage needs an absolute local path or a configured rclone remote")
     try:
         if args.command == "batch":
-            return batch(storage, args.directory.resolve(), args.mnimi, args.adaptive)
+            return batch(storage, local_recordings(args.directory.resolve()), args.mnimi, args.adaptive)
+        if args.command == "batch-remote":
+            source = Storage(args.source, args.rclone)
+            return batch(storage, source.recordings(), args.mnimi, args.adaptive, source)
         if args.command == "list":
             with tempfile.TemporaryDirectory(prefix="mnimi-list-") as work:
                 for key in storage.ids():

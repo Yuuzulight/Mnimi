@@ -40,6 +40,7 @@ def main():
         files = sorted(path.name for path in storage.iterdir())
         assert len(files) == 4
         invoke("batch", source_dir, "--adaptive")
+        invoke("batch-remote", source_dir, "--adaptive")
         assert sorted(path.name for path in storage.iterdir()) == files
         key = next(line.split("\t", 1)[0] for line in invoke("list").splitlines()
                    if line.endswith("\tnext day/meeting.wav"))

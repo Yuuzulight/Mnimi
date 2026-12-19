@@ -1,0 +1,155 @@
+{
+  "rows": [
+    {
+      "fixture": "es2005a.wav",
+      "v71": 540517,
+      "v72": 540314,
+      "v73": 539523,
+      "sac": 543392,
+      "mode": 22,
+      "archive_sha256": "943c6be40d2cc35ea74a7434e8997dc10959b4491a24fa2e71ea367ebf09a1e4",
+      "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+      "exact": true,
+      "decode_seconds": 283.59497
+    },
+    {
+      "fixture": "es2006a.wav",
+      "v71": 397766,
+      "v72": 397583,
+      "v73": 397070,
+      "sac": 404136,
+      "mode": 20,
+      "archive_sha256": "f2bfcb1ebfbb1cefd0bc2fdb15ec70ccf1e2d9362814af1d34145dde6067eb5d",
+      "wav_sha256": "a2aa94399ee3601cfa960ee27905d2062bdac94a8a1371e2bbd47ea1bda5a972",
+      "exact": true,
+      "decode_seconds": 284.016972
+    },
+    {
+      "fixture": "es2011a.wav",
+      "v71": 535395,
+      "v72": 535210,
+      "v73": 534408,
+      "sac": 544366,
+      "mode": 21,
+      "archive_sha256": "f3961116901332b0e18af554696849b3f37ee1a48bb23919968cbbcc4c95c079",
+      "wav_sha256": "5eb31abd64e5f935587491b0beb38cf61a05e3103e59f9273b10d60a96aa6000",
+      "exact": true,
+      "decode_seconds": 282.488625
+    },
+    {
+      "fixture": "es2014a.wav",
+      "v71": 503151,
+      "v72": 503054,
+      "v73": 502468,
+      "sac": 509504,
+      "mode": 20,
+      "archive_sha256": "19282d57cba7d6cafbb2051d3a736b6d3505d95695dd5d6162cd0a63b9a16233",
+      "wav_sha256": "2a775c0a66e65d4b114b6bc7bfda3137d3f037513e983228410f02cde939fe8c",
+      "exact": true,
+      "decode_seconds": 281.955069
+    },
+    {
+      "fixture": "is1001a.wav",
+      "v71": 1001065,
+      "v72": 1000911,
+      "v73": 999771,
+      "sac": 1008111,
+      "mode": 22,
+      "archive_sha256": "b200708e74d8c6e674090ae32cea0a3606987ccf025904bd1a83739c4673d2cd",
+      "wav_sha256": "03e792a74e5aeca985cbd2c3cfdde12914c5e19d02a0a12b9906229ae09e6ce5",
+      "exact": true,
+      "decode_seconds": 285.331512
+    },
+    {
+      "fixture": "is1003a.wav",
+      "v71": 986840,
+      "v72": 986626,
+      "v73": 985539,
+      "sac": 992179,
+      "mode": 22,
+      "archive_sha256": "4ece5e9325159d4a9f4181abd72258458f1b728f227ea32bc9b80266be4ca232",
+      "wav_sha256": "2e15b2cd77b2f6a1e4308819b75186e32bd6fb03fe257f8beb01fd4ce04f237b",
+      "exact": true,
+      "decode_seconds": 144.447343
+    },
+    {
+      "fixture": "is1005a.wav",
+      "v71": 1030737,
+      "v72": 1030557,
+      "v73": 1029760,
+      "sac": 1036589,
+      "mode": 18,
+      "archive_sha256": "2b08b62cc56a9cb7d6ede9fad9a5224d2c4264184c3e9071f0fd56cb1fb8dbed",
+      "wav_sha256": "b3e143f532cc888a5ecbc977b7d016be18c87c9b36eeaf5bb4158bd86f72b5d8",
+      "exact": true,
+      "decode_seconds": 143.676735
+    },
+    {
+      "fixture": "is1007a.wav",
+      "v71": 979801,
+      "v72": 979690,
+      "v73": 978603,
+      "sac": 982180,
+      "mode": 18,
+      "archive_sha256": "7d09bca13b3572bcdc344fa074d091fbd63381af914109b6c0a27cc13cce17a1",
+      "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+      "exact": true,
+      "decode_seconds": 143.272367
+    },
+    {
+      "fixture": "ts3006a.wav",
+      "v71": 437702,
+      "v72": 437571,
+      "v73": 436545,
+      "sac": 440890,
+      "mode": 18,
+      "archive_sha256": "587c3b2408425ee07d6bb5e7e497cfc5ea3a130b386dafac27dc3f5105c4c0f7",
+      "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+      "exact": true,
+      "decode_seconds": 142.730682
+    },
+    {
+      "fixture": "ts3008a.wav",
+      "v71": 459637,
+      "v72": 459531,
+      "v73": 458157,
+      "sac": 461208,
+      "mode": 18,
+      "archive_sha256": "bb15b6e2206b39deeeec34fee53517ae73e3df7b972c4625404d8d0f01efa2ab",
+      "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+      "exact": true,
+      "decode_seconds": 142.114825
+    },
+    {
+      "fixture": "ts3010a.wav",
+      "v71": 410630,
+      "v72": 410539,
+      "v73": 409017,
+      "sac": 412409,
+      "mode": 18,
+      "archive_sha256": "9f1c4be60859782cb568dc986daebaeee9e5c4853105e0bdf7f26af4b1cae160",
+      "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+      "exact": true,
+      "decode_seconds": 59.997061
+    },
+    {
+      "fixture": "ts3012a.wav",
+      "v71": 472660,
+      "v72": 472434,
+      "v73": 471571,
+      "sac": 476426,
+      "mode": 18,
+      "archive_sha256": "dd1325670d25cbe3f5c77eef073f773ff91a5625c7533510309d5bd5f7adea63",
+      "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+      "exact": true,
+      "decode_seconds": 59.989316
+    }
+  ],
+  "totals": {
+    "v71": 7755901,
+    "v72": 7754020,
+    "v73": 7742432,
+    "sac": 7811390
+  },
+  "exe_sha256": "bb9ba69eb1b123c4d5a2cd8edb55c9d26a4667c10a16a467484b32a07bade263"
+}

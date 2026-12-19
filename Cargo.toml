@@ -6,5 +6,6 @@ description = "Lossless audio archival with byte-exact WAV restoration"
 license = "MIT"
 
 [dependencies]
+lzma-rust2 = { version = "0.26.1", default-features = false, features = ["std", "encoder"] }
 sha2 = "0.10.9"
 tempfile = "3.27.0"

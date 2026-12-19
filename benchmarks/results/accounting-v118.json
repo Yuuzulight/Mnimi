@@ -1,0 +1,101 @@
+{
+  "rows": {
+    "es2005a.wav": {
+      "container": 48,
+      "prefix": 3419,
+      "weights": 867,
+      "extension": 1022,
+      "stream": 524512
+    },
+    "es2006a.wav": {
+      "container": 48,
+      "prefix": 2598,
+      "weights": 830,
+      "extension": 828,
+      "stream": 386893
+    },
+    "es2011a.wav": {
+      "container": 48,
+      "prefix": 3427,
+      "weights": 864,
+      "extension": 1074,
+      "stream": 519428
+    },
+    "es2014a.wav": {
+      "container": 48,
+      "prefix": 2864,
+      "weights": 840,
+      "extension": 762,
+      "stream": 490585
+    },
+    "is1001a.wav": {
+      "container": 48,
+      "prefix": 3987,
+      "weights": 848,
+      "extension": 813,
+      "stream": 985653
+    },
+    "is1003a.wav": {
+      "container": 48,
+      "prefix": 3555,
+      "weights": 832,
+      "extension": 692,
+      "stream": 972961
+    },
+    "is1005a.wav": {
+      "container": 48,
+      "prefix": 3485,
+      "weights": 783,
+      "extension": 651,
+      "stream": 1018381
+    },
+    "is1007a.wav": {
+      "container": 48,
+      "prefix": 3024,
+      "weights": 808,
+      "extension": 665,
+      "stream": 966965
+    },
+    "ts3006a.wav": {
+      "container": 48,
+      "prefix": 2250,
+      "weights": 854,
+      "extension": 878,
+      "stream": 423901
+    },
+    "ts3008a.wav": {
+      "container": 48,
+      "prefix": 2405,
+      "weights": 795,
+      "extension": 606,
+      "stream": 448121
+    },
+    "ts3010a.wav": {
+      "container": 48,
+      "prefix": 2567,
+      "weights": 816,
+      "extension": 515,
+      "stream": 399858
+    },
+    "ts3012a.wav": {
+      "container": 48,
+      "prefix": 2987,
+      "weights": 916,
+      "extension": 923,
+      "stream": 458252
+    }
+  },
+  "totals": {
+    "container": 576,
+    "prefix": 36568,
+    "weights": 10053,
+    "extension": 9429,
+    "stream": 7595510
+  },
+  "archive_bytes": 7652136,
+  "control": 7811390,
+  "target": 7577048,
+  "remaining": 75088,
+  "stream_gap": 18462,
+  "required_bits_per_sample": 0.052144444444444445
+}

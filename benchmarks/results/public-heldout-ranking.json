@@ -1,0 +1,4633 @@
+{
+  "date": "2026-12-12",
+  "platform": "Windows x64, AMD Ryzen 7 5800X",
+  "verification": "SHA-256 equality and direct byte comparison of complete WAV",
+  "trials_per_fixture_preset": 1,
+  "protocol": "Rank smallest aggregate per family among presets with exact restores for all fixtures.",
+  "timing": "Overlapping processes. Native batch one worker, Mnimi and Augur six workers each, Sac eight workers. Use times as diagnostics.",
+  "encoders": [
+    {
+      "name": "mnimi-v16",
+      "version": "working tree build",
+      "sha256": "df892186b1edabd8562d86af54aa111f429b171b03a8f43527f70d1ba5011eb7"
+    },
+    {
+      "name": "flac",
+      "version": "1.5.0",
+      "sha256": "ff23d9cbc11d18c02f262c3ee455830ea13fbe8d9876249f0bdf101e3ad66709"
+    },
+    {
+      "name": "wavpack",
+      "version": "5.9.0",
+      "sha256": "e26ad2ed3c8e417bd62e0b8eb4ee9b9e2f261a859c9cc18c99026e2b7f8fc661"
+    },
+    {
+      "name": "wvunpack",
+      "version": "5.9.0",
+      "sha256": "9ed083b1c80392e1035125d1576c39151079ff160fb6bf7635e782186c11aae7"
+    },
+    {
+      "name": "ape",
+      "version": "13.60",
+      "sha256": "810a4bd2f2ddd511705eb49d45be7d8b9d81863243069213f34d6d48ccad01d8"
+    },
+    {
+      "name": "halac",
+      "version": "1.9.9 AVX2 format 5",
+      "sha256": "6b5495faf4d0e7ce7d07611496893deb6c0e874e94410b5376ac22cf6d8e6447"
+    },
+    {
+      "name": "srla",
+      "version": "Version.18 AVX2",
+      "sha256": "4c32fbbfbea6f9a6925057c4271151b1c84131680e38e2ee11509fa7e2d6e3e2"
+    },
+    {
+      "name": "tak",
+      "version": "2.3.3 32-bit",
+      "sha256": "a78a96a6fb7c0a83dfa6d2ed9156f11a51a5f1deed97187c18b24def82dbc195"
+    },
+    {
+      "name": "shorten",
+      "version": "3.6.1",
+      "sha256": "fdc97b51745ed82d439d36546e9a7b58c6763e03f1bba76b14fb5b50c2e3fab4"
+    },
+    {
+      "name": "ffmpeg",
+      "version": "8.1.2 gyan.dev full build",
+      "sha256": "ad8f211bc894755e0061c55ab280ae00e8d3d4f15a8cc4372b24cfa247b5942e"
+    },
+    {
+      "name": "augur",
+      "version": "0.1.0, 5956b877ee19b0fc5cd6b3210604b2af0e541fbd",
+      "sha256": "5d2578b81ad8e3eae54501d861b1c81d7c8c204875f168e8dfb45a1417db9429"
+    },
+    {
+      "name": "sac",
+      "version": "0.7.18 AVX2",
+      "sha256": "d4f75c30740267c1437eeace01d3aea61fdeec24bf6304d1d8c35f024e744428"
+    }
+  ],
+  "native_presets": [
+    "ape-2000",
+    "ape-5000",
+    "ffmpeg-alac",
+    "ffmpeg-tta",
+    "flac-5",
+    "flac-8",
+    "flac-8-exhaustive",
+    "halac-2",
+    "halac-8",
+    "shorten-2",
+    "srla-0",
+    "srla-4",
+    "tak-max",
+    "wavpack",
+    "wavpack-high",
+    "wavpack-very-high",
+    "wavpack-very-high-extra"
+  ],
+  "sac_presets": [
+    "sac-normal",
+    "sac-high"
+  ],
+  "fixtures": [
+    {
+      "fixture": "es2003a.wav",
+      "category": "meetings",
+      "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2003a.Mix-Headset.wav",
+      "source_sha256": "41cf861afafc20e70061c6cc82b2cb1c620d630be6d13361da928f04fc00beea",
+      "wav_sha256": "4886c850a5e6e98b231743412ff00261f13631c264c69f480cf3f9e3ef72f32a",
+      "bytes": 1440044,
+      "offset_seconds": 120,
+      "duration_seconds": 45,
+      "channels": 1,
+      "sample_rate": 16000,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "es2004a.wav",
+      "category": "meetings",
+      "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2004a.Mix-Headset.wav",
+      "source_sha256": "3e2560b19bee6952c7c7ce041b0f1ea8a7ea9468044c4eea79d2a2c67e24ab0f",
+      "wav_sha256": "9f1a10633497b47ca69284fe263e2c4039517db43b5324708ac8a7dbf044213a",
+      "bytes": 1440044,
+      "offset_seconds": 180,
+      "duration_seconds": 45,
+      "channels": 1,
+      "sample_rate": 16000,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "cello.wav",
+      "category": "music",
+      "source": "https://qoaformat.org/samples/sqam/10_violoncello_arpegio_melodious_phrase_stereo.wav",
+      "source_sha256": "13cb3abb14cd1d0a32aab87012660c6b4483ebc76292a1c725e5299fee9b274d",
+      "wav_sha256": "202904e41f7be9c404ecf0b827188d4d866cd9fd4015c58f7ccbbe2479166777",
+      "bytes": 2116844,
+      "offset_seconds": 0,
+      "duration_seconds": 12,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "trumpet.wav",
+      "category": "music",
+      "source": "https://qoaformat.org/samples/sqam/21_trumpet_arpegio_melodious_phrase_stereo.wav",
+      "source_sha256": "3f325d2a13e38d5fc03e98ca28834dd1a11c199271d319185641736baae69c2a",
+      "wav_sha256": "54f1fa3d68f7afbb3619320f62017b397d965bd392ea073de967cecb244b9df2",
+      "bytes": 2116844,
+      "offset_seconds": 0,
+      "duration_seconds": 12,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "category": "music",
+      "source": "https://qoaformat.org/samples/sqam/40_harpsichord_arpegio_melodious_phrase_stereo.wav",
+      "source_sha256": "23089ea8031f5166fa87c044f9ceb94215ee8edc755f69fe5feaea3f91e151ca",
+      "wav_sha256": "869e41245e713a3264ae4033f4a7aa0360e4de1aa5aeaab8fffc1fed74397a99",
+      "bytes": 2116844,
+      "offset_seconds": 0,
+      "duration_seconds": 12,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "quartet.wav",
+      "category": "music",
+      "source": "https://qoaformat.org/samples/sqam/48_quartet_stereo.wav",
+      "source_sha256": "1c33e28871dbcb736fe2679a960d0229e028f00e4ed19239db5b1c1b68e89f36",
+      "wav_sha256": "d12e1233d9f138dab406e952bd1de29ca9d1bc40046e8bbb3a10db91a47c6453",
+      "bytes": 2116844,
+      "offset_seconds": 0,
+      "duration_seconds": 12,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "english.wav",
+      "category": "speech",
+      "source": "https://qoaformat.org/samples/sqam/49_female_speech_english_mono.wav",
+      "source_sha256": "6f338a58fb447bd2a84dbdee13c788724f6e3c609cc97bd4502b667b7b35417e",
+      "wav_sha256": "c77bfc0cf5854386b54c6bd58eda6f2f94999a9abf25e03481d76e5c70123a10",
+      "bytes": 2116844,
+      "offset_seconds": 0,
+      "duration_seconds": 12,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "french.wav",
+      "category": "speech",
+      "source": "https://qoaformat.org/samples/sqam/51_female_speech_french_mono.wav",
+      "source_sha256": "26159c007030c8a4e45d819e909708cc09f1648fc9929ea52a34ac4b52a11bc3",
+      "wav_sha256": "ad43799e34fb662f2e68fefda8f6259f8785907ca7b37bff11796deb2bd90b0a",
+      "bytes": 2116844,
+      "offset_seconds": 0,
+      "duration_seconds": 12,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "german.wav",
+      "category": "speech",
+      "source": "https://qoaformat.org/samples/sqam/54_male_speech_german_mono.wav",
+      "source_sha256": "b555f945183ea3d973b011d45a91b32025a592b0aab20be554cdd4713fd5e265",
+      "wav_sha256": "dfa00e979e511a7a6bd91b75f55cf7b085c564c6c4a86b2e8bcc9765cc8ee863",
+      "bytes": 2116844,
+      "offset_seconds": 0,
+      "duration_seconds": 12,
+      "channels": 2,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "fire.wav",
+      "category": "environment",
+      "source": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-17150-A-12.wav",
+      "source_sha256": "3d278bc2034dfb83881491a8eec97de6f1239f0a5b8a7c02be46b5aab0a51609",
+      "wav_sha256": "3d278bc2034dfb83881491a8eec97de6f1239f0a5b8a7c02be46b5aab0a51609",
+      "bytes": 441044,
+      "offset_seconds": 0,
+      "duration_seconds": 5,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "engine.wav",
+      "category": "environment",
+      "source": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-18527-A-44.wav",
+      "source_sha256": "83eb3e6065246fd87d1acbbe414aa5bfb7c2081a57c188713cdc017819ffc38f",
+      "wav_sha256": "83eb3e6065246fd87d1acbbe414aa5bfb7c2081a57c188713cdc017819ffc38f",
+      "bytes": 441044,
+      "offset_seconds": 0,
+      "duration_seconds": 5,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    },
+    {
+      "fixture": "rain.wav",
+      "category": "environment",
+      "source": "https://raw.githubusercontent.com/karolpiczak/ESC-50/33c8ce9eb2cf0b1c2f8bcf322eb349b6be34dbb6/audio/1-17367-A-10.wav",
+      "source_sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+      "wav_sha256": "d732acd2e0c7c40405968010f49f250740c86998fc416eff2ed5330fc8c89dea",
+      "bytes": 441044,
+      "offset_seconds": 0,
+      "duration_seconds": 5,
+      "channels": 1,
+      "sample_rate": 44100,
+      "bits_per_sample": 16
+    }
+  ],
+  "rows": [
+    {
+      "fixture": "cello.wav",
+      "codec": "ape-2000",
+      "source_bytes": 2116844,
+      "archive_bytes": 943240,
+      "saved_percent": 55.441,
+      "encode_seconds": 0.092794,
+      "decode_seconds": 0.101364,
+      "encode_trials_seconds": [
+        0.092794
+      ],
+      "decode_trials_seconds": [
+        0.101364
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "ape-2000",
+      "source_bytes": 441044,
+      "archive_bytes": 182480,
+      "saved_percent": 58.625,
+      "encode_seconds": 0.03814,
+      "decode_seconds": 0.040619,
+      "encode_trials_seconds": [
+        0.03814
+      ],
+      "decode_trials_seconds": [
+        0.040619
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "ape-2000",
+      "source_bytes": 2116844,
+      "archive_bytes": 679548,
+      "saved_percent": 67.898,
+      "encode_seconds": 0.082284,
+      "decode_seconds": 0.095382,
+      "encode_trials_seconds": [
+        0.082284
+      ],
+      "decode_trials_seconds": [
+        0.095382
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "ape-2000",
+      "source_bytes": 1440044,
+      "archive_bytes": 374336,
+      "saved_percent": 74.005,
+      "encode_seconds": 0.069802,
+      "decode_seconds": 0.068076,
+      "encode_trials_seconds": [
+        0.069802
+      ],
+      "decode_trials_seconds": [
+        0.068076
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "ape-2000",
+      "source_bytes": 1440044,
+      "archive_bytes": 289232,
+      "saved_percent": 79.915,
+      "encode_seconds": 0.063816,
+      "decode_seconds": 0.071239,
+      "encode_trials_seconds": [
+        0.063816
+      ],
+      "decode_trials_seconds": [
+        0.071239
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "ape-2000",
+      "source_bytes": 441044,
+      "archive_bytes": 217708,
+      "saved_percent": 50.638,
+      "encode_seconds": 0.035876,
+      "decode_seconds": 0.039555,
+      "encode_trials_seconds": [
+        0.035876
+      ],
+      "decode_trials_seconds": [
+        0.039555
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "ape-2000",
+      "source_bytes": 2116844,
+      "archive_bytes": 803848,
+      "saved_percent": 62.026,
+      "encode_seconds": 0.085949,
+      "decode_seconds": 0.090407,
+      "encode_trials_seconds": [
+        0.085949
+      ],
+      "decode_trials_seconds": [
+        0.090407
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "ape-2000",
+      "source_bytes": 2116844,
+      "archive_bytes": 646400,
+      "saved_percent": 69.464,
+      "encode_seconds": 0.091435,
+      "decode_seconds": 0.097392,
+      "encode_trials_seconds": [
+        0.091435
+      ],
+      "decode_trials_seconds": [
+        0.097392
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "ape-2000",
+      "source_bytes": 2116844,
+      "archive_bytes": 839988,
+      "saved_percent": 60.319,
+      "encode_seconds": 0.093276,
+      "decode_seconds": 0.091067,
+      "encode_trials_seconds": [
+        0.093276
+      ],
+      "decode_trials_seconds": [
+        0.091067
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "ape-2000",
+      "source_bytes": 2116844,
+      "archive_bytes": 878680,
+      "saved_percent": 58.491,
+      "encode_seconds": 0.087141,
+      "decode_seconds": 0.097708,
+      "encode_trials_seconds": [
+        0.087141
+      ],
+      "decode_trials_seconds": [
+        0.097708
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "ape-2000",
+      "source_bytes": 441044,
+      "archive_bytes": 188080,
+      "saved_percent": 57.356,
+      "encode_seconds": 0.039763,
+      "decode_seconds": 0.044134,
+      "encode_trials_seconds": [
+        0.039763
+      ],
+      "decode_trials_seconds": [
+        0.044134
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "ape-2000",
+      "source_bytes": 2116844,
+      "archive_bytes": 637876,
+      "saved_percent": 69.867,
+      "encode_seconds": 0.094113,
+      "decode_seconds": 0.088392,
+      "encode_trials_seconds": [
+        0.094113
+      ],
+      "decode_trials_seconds": [
+        0.088392
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "ape-5000",
+      "source_bytes": 2116844,
+      "archive_bytes": 878508,
+      "saved_percent": 58.499,
+      "encode_seconds": 0.235517,
+      "decode_seconds": 0.24385,
+      "encode_trials_seconds": [
+        0.235517
+      ],
+      "decode_trials_seconds": [
+        0.24385
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "ape-5000",
+      "source_bytes": 441044,
+      "archive_bytes": 180872,
+      "saved_percent": 58.99,
+      "encode_seconds": 0.069597,
+      "decode_seconds": 0.071542,
+      "encode_trials_seconds": [
+        0.069597
+      ],
+      "decode_trials_seconds": [
+        0.071542
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "ape-5000",
+      "source_bytes": 2116844,
+      "archive_bytes": 687920,
+      "saved_percent": 67.503,
+      "encode_seconds": 0.224317,
+      "decode_seconds": 0.244253,
+      "encode_trials_seconds": [
+        0.224317
+      ],
+      "decode_trials_seconds": [
+        0.244253
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "ape-5000",
+      "source_bytes": 1440044,
+      "archive_bytes": 377176,
+      "saved_percent": 73.808,
+      "encode_seconds": 0.157012,
+      "decode_seconds": 0.169768,
+      "encode_trials_seconds": [
+        0.157012
+      ],
+      "decode_trials_seconds": [
+        0.169768
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "ape-5000",
+      "source_bytes": 1440044,
+      "archive_bytes": 290328,
+      "saved_percent": 79.839,
+      "encode_seconds": 0.152263,
+      "decode_seconds": 0.1647,
+      "encode_trials_seconds": [
+        0.152263
+      ],
+      "decode_trials_seconds": [
+        0.1647
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "ape-5000",
+      "source_bytes": 441044,
+      "archive_bytes": 215716,
+      "saved_percent": 51.09,
+      "encode_seconds": 0.069667,
+      "decode_seconds": 0.070078,
+      "encode_trials_seconds": [
+        0.069667
+      ],
+      "decode_trials_seconds": [
+        0.070078
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "ape-5000",
+      "source_bytes": 2116844,
+      "archive_bytes": 785452,
+      "saved_percent": 62.895,
+      "encode_seconds": 0.233401,
+      "decode_seconds": 0.257271,
+      "encode_trials_seconds": [
+        0.233401
+      ],
+      "decode_trials_seconds": [
+        0.257271
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "ape-5000",
+      "source_bytes": 2116844,
+      "archive_bytes": 660436,
+      "saved_percent": 68.801,
+      "encode_seconds": 0.232476,
+      "decode_seconds": 0.244828,
+      "encode_trials_seconds": [
+        0.232476
+      ],
+      "decode_trials_seconds": [
+        0.244828
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "ape-5000",
+      "source_bytes": 2116844,
+      "archive_bytes": 715340,
+      "saved_percent": 66.207,
+      "encode_seconds": 0.221084,
+      "decode_seconds": 0.232351,
+      "encode_trials_seconds": [
+        0.221084
+      ],
+      "decode_trials_seconds": [
+        0.232351
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "ape-5000",
+      "source_bytes": 2116844,
+      "archive_bytes": 855944,
+      "saved_percent": 59.565,
+      "encode_seconds": 0.240588,
+      "decode_seconds": 0.268679,
+      "encode_trials_seconds": [
+        0.240588
+      ],
+      "decode_trials_seconds": [
+        0.268679
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "ape-5000",
+      "source_bytes": 441044,
+      "archive_bytes": 176916,
+      "saved_percent": 59.887,
+      "encode_seconds": 0.071731,
+      "decode_seconds": 0.075767,
+      "encode_trials_seconds": [
+        0.071731
+      ],
+      "decode_trials_seconds": [
+        0.075767
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "ape-5000",
+      "source_bytes": 2116844,
+      "archive_bytes": 583576,
+      "saved_percent": 72.432,
+      "encode_seconds": 0.203268,
+      "decode_seconds": 0.218109,
+      "encode_trials_seconds": [
+        0.203268
+      ],
+      "decode_trials_seconds": [
+        0.218109
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "augur",
+      "source_bytes": 2116844,
+      "archive_bytes": 840783,
+      "stage_bytes": [
+        840783
+      ],
+      "stage_seconds": [
+        79.780962
+      ],
+      "encode_seconds": 79.780962,
+      "decode_seconds": 76.893458,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "augur",
+      "source_bytes": 441044,
+      "archive_bytes": 179583,
+      "stage_bytes": [
+        179583
+      ],
+      "stage_seconds": [
+        13.596641
+      ],
+      "encode_seconds": 13.596641,
+      "decode_seconds": 14.386924,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "augur",
+      "source_bytes": 2116844,
+      "archive_bytes": 585303,
+      "stage_bytes": [
+        585303
+      ],
+      "stage_seconds": [
+        74.847187
+      ],
+      "encode_seconds": 74.847187,
+      "decode_seconds": 76.785763,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "augur",
+      "source_bytes": 1440044,
+      "archive_bytes": 354441,
+      "stage_bytes": [
+        354441
+      ],
+      "stage_seconds": [
+        40.184738
+      ],
+      "encode_seconds": 40.184738,
+      "decode_seconds": 39.851127,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "augur",
+      "source_bytes": 1440044,
+      "archive_bytes": 271701,
+      "stage_bytes": [
+        271701
+      ],
+      "stage_seconds": [
+        37.744746
+      ],
+      "encode_seconds": 37.744746,
+      "decode_seconds": 37.983716,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "augur",
+      "source_bytes": 441044,
+      "archive_bytes": 211900,
+      "stage_bytes": [
+        211900
+      ],
+      "stage_seconds": [
+        13.180176
+      ],
+      "encode_seconds": 13.180176,
+      "decode_seconds": 15.217596,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "augur",
+      "source_bytes": 2116844,
+      "archive_bytes": 712041,
+      "stage_bytes": [
+        712041
+      ],
+      "stage_seconds": [
+        76.299566
+      ],
+      "encode_seconds": 76.299566,
+      "decode_seconds": 79.074658,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "augur",
+      "source_bytes": 2116844,
+      "archive_bytes": 561135,
+      "stage_bytes": [
+        561135
+      ],
+      "stage_seconds": [
+        74.700886
+      ],
+      "encode_seconds": 74.700886,
+      "decode_seconds": 85.500941,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "augur",
+      "source_bytes": 2116844,
+      "archive_bytes": 680073,
+      "stage_bytes": [
+        680073
+      ],
+      "stage_seconds": [
+        74.172238
+      ],
+      "encode_seconds": 74.172238,
+      "decode_seconds": 72.999498,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "augur",
+      "source_bytes": 2116844,
+      "archive_bytes": 817147,
+      "stage_bytes": [
+        817147
+      ],
+      "stage_seconds": [
+        78.264893
+      ],
+      "encode_seconds": 78.264893,
+      "decode_seconds": 76.375549,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "augur",
+      "source_bytes": 441044,
+      "archive_bytes": 157891,
+      "stage_bytes": [
+        157891
+      ],
+      "stage_seconds": [
+        14.108796
+      ],
+      "encode_seconds": 14.108796,
+      "decode_seconds": 14.160908,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "augur",
+      "source_bytes": 2116844,
+      "archive_bytes": 426297,
+      "stage_bytes": [
+        426297
+      ],
+      "stage_seconds": [
+        70.787076
+      ],
+      "encode_seconds": 70.787076,
+      "decode_seconds": 69.284557,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 2116844,
+      "archive_bytes": 1002644,
+      "saved_percent": 52.635,
+      "encode_seconds": 0.733681,
+      "decode_seconds": 0.074967,
+      "encode_trials_seconds": [
+        0.733681
+      ],
+      "decode_trials_seconds": [
+        0.074967
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 441044,
+      "archive_bytes": 204825,
+      "saved_percent": 53.559,
+      "encode_seconds": 0.09266,
+      "decode_seconds": 0.070298,
+      "encode_trials_seconds": [
+        0.09266
+      ],
+      "decode_trials_seconds": [
+        0.070298
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 2116844,
+      "archive_bytes": 710938,
+      "saved_percent": 66.415,
+      "encode_seconds": 0.142507,
+      "decode_seconds": 0.0742,
+      "encode_trials_seconds": [
+        0.142507
+      ],
+      "decode_trials_seconds": [
+        0.0742
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 1440044,
+      "archive_bytes": 403111,
+      "saved_percent": 72.007,
+      "encode_seconds": 0.106563,
+      "decode_seconds": 0.073119,
+      "encode_trials_seconds": [
+        0.106563
+      ],
+      "decode_trials_seconds": [
+        0.073119
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 1440044,
+      "archive_bytes": 317832,
+      "saved_percent": 77.929,
+      "encode_seconds": 0.107171,
+      "decode_seconds": 0.078956,
+      "encode_trials_seconds": [
+        0.107171
+      ],
+      "decode_trials_seconds": [
+        0.078956
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 441044,
+      "archive_bytes": 230140,
+      "saved_percent": 47.819,
+      "encode_seconds": 0.096119,
+      "decode_seconds": 0.076958,
+      "encode_trials_seconds": [
+        0.096119
+      ],
+      "decode_trials_seconds": [
+        0.076958
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 2116844,
+      "archive_bytes": 969971,
+      "saved_percent": 54.178,
+      "encode_seconds": 0.152543,
+      "decode_seconds": 0.076666,
+      "encode_trials_seconds": [
+        0.152543
+      ],
+      "decode_trials_seconds": [
+        0.076666
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 2116844,
+      "archive_bytes": 662055,
+      "saved_percent": 68.724,
+      "encode_seconds": 0.150317,
+      "decode_seconds": 0.082069,
+      "encode_trials_seconds": [
+        0.150317
+      ],
+      "decode_trials_seconds": [
+        0.082069
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 2116844,
+      "archive_bytes": 842127,
+      "saved_percent": 60.218,
+      "encode_seconds": 0.147875,
+      "decode_seconds": 0.079554,
+      "encode_trials_seconds": [
+        0.147875
+      ],
+      "decode_trials_seconds": [
+        0.079554
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 2116844,
+      "archive_bytes": 945118,
+      "saved_percent": 55.352,
+      "encode_seconds": 0.150772,
+      "decode_seconds": 0.08645,
+      "encode_trials_seconds": [
+        0.150772
+      ],
+      "decode_trials_seconds": [
+        0.08645
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 441044,
+      "archive_bytes": 255814,
+      "saved_percent": 41.998,
+      "encode_seconds": 0.106332,
+      "decode_seconds": 0.073323,
+      "encode_trials_seconds": [
+        0.106332
+      ],
+      "decode_trials_seconds": [
+        0.073323
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "ffmpeg-alac",
+      "source_bytes": 2116844,
+      "archive_bytes": 649151,
+      "saved_percent": 69.334,
+      "encode_seconds": 0.175326,
+      "decode_seconds": 0.073708,
+      "encode_trials_seconds": [
+        0.175326
+      ],
+      "decode_trials_seconds": [
+        0.073708
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 2116844,
+      "archive_bytes": 963046,
+      "saved_percent": 54.506,
+      "encode_seconds": 0.128666,
+      "decode_seconds": 0.083561,
+      "encode_trials_seconds": [
+        0.128666
+      ],
+      "decode_trials_seconds": [
+        0.083561
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 441044,
+      "archive_bytes": 188521,
+      "saved_percent": 57.256,
+      "encode_seconds": 0.086924,
+      "decode_seconds": 0.071484,
+      "encode_trials_seconds": [
+        0.086924
+      ],
+      "decode_trials_seconds": [
+        0.071484
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 2116844,
+      "archive_bytes": 695278,
+      "saved_percent": 67.155,
+      "encode_seconds": 0.124048,
+      "decode_seconds": 0.083285,
+      "encode_trials_seconds": [
+        0.124048
+      ],
+      "decode_trials_seconds": [
+        0.083285
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 1440044,
+      "archive_bytes": 378785,
+      "saved_percent": 73.696,
+      "encode_seconds": 0.097508,
+      "decode_seconds": 0.07464,
+      "encode_trials_seconds": [
+        0.097508
+      ],
+      "decode_trials_seconds": [
+        0.07464
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 1440044,
+      "archive_bytes": 293042,
+      "saved_percent": 79.65,
+      "encode_seconds": 0.086332,
+      "decode_seconds": 0.078235,
+      "encode_trials_seconds": [
+        0.086332
+      ],
+      "decode_trials_seconds": [
+        0.078235
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 441044,
+      "archive_bytes": 222506,
+      "saved_percent": 49.55,
+      "encode_seconds": 0.106688,
+      "decode_seconds": 0.098928,
+      "encode_trials_seconds": [
+        0.106688
+      ],
+      "decode_trials_seconds": [
+        0.098928
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 2116844,
+      "archive_bytes": 961309,
+      "saved_percent": 54.588,
+      "encode_seconds": 0.126372,
+      "decode_seconds": 0.080093,
+      "encode_trials_seconds": [
+        0.126372
+      ],
+      "decode_trials_seconds": [
+        0.080093
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 2116844,
+      "archive_bytes": 651069,
+      "saved_percent": 69.243,
+      "encode_seconds": 0.130719,
+      "decode_seconds": 0.08103,
+      "encode_trials_seconds": [
+        0.130719
+      ],
+      "decode_trials_seconds": [
+        0.08103
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 2116844,
+      "archive_bytes": 838480,
+      "saved_percent": 60.39,
+      "encode_seconds": 0.128843,
+      "decode_seconds": 0.084686,
+      "encode_trials_seconds": [
+        0.128843
+      ],
+      "decode_trials_seconds": [
+        0.084686
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 2116844,
+      "archive_bytes": 900436,
+      "saved_percent": 57.463,
+      "encode_seconds": 0.135441,
+      "decode_seconds": 0.08103,
+      "encode_trials_seconds": [
+        0.135441
+      ],
+      "decode_trials_seconds": [
+        0.08103
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 441044,
+      "archive_bytes": 215571,
+      "saved_percent": 51.123,
+      "encode_seconds": 0.103981,
+      "decode_seconds": 0.074899,
+      "encode_trials_seconds": [
+        0.103981
+      ],
+      "decode_trials_seconds": [
+        0.074899
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "ffmpeg-tta",
+      "source_bytes": 2116844,
+      "archive_bytes": 626172,
+      "saved_percent": 70.42,
+      "encode_seconds": 0.116129,
+      "decode_seconds": 0.077837,
+      "encode_trials_seconds": [
+        0.116129
+      ],
+      "decode_trials_seconds": [
+        0.077837
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "flac-5",
+      "source_bytes": 2116844,
+      "archive_bytes": 974742,
+      "saved_percent": 53.953,
+      "encode_seconds": 0.193487,
+      "decode_seconds": 0.059893,
+      "encode_trials_seconds": [
+        0.193487
+      ],
+      "decode_trials_seconds": [
+        0.059893
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "flac-5",
+      "source_bytes": 441044,
+      "archive_bytes": 199248,
+      "saved_percent": 54.824,
+      "encode_seconds": 0.055544,
+      "decode_seconds": 0.05832,
+      "encode_trials_seconds": [
+        0.055544
+      ],
+      "decode_trials_seconds": [
+        0.05832
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "flac-5",
+      "source_bytes": 2116844,
+      "archive_bytes": 717378,
+      "saved_percent": 66.111,
+      "encode_seconds": 0.076716,
+      "decode_seconds": 0.068547,
+      "encode_trials_seconds": [
+        0.076716
+      ],
+      "decode_trials_seconds": [
+        0.068547
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "flac-5",
+      "source_bytes": 1440044,
+      "archive_bytes": 407886,
+      "saved_percent": 71.675,
+      "encode_seconds": 0.070188,
+      "decode_seconds": 0.061634,
+      "encode_trials_seconds": [
+        0.070188
+      ],
+      "decode_trials_seconds": [
+        0.061634
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "flac-5",
+      "source_bytes": 1440044,
+      "archive_bytes": 310327,
+      "saved_percent": 78.45,
+      "encode_seconds": 0.061895,
+      "decode_seconds": 0.058283,
+      "encode_trials_seconds": [
+        0.061895
+      ],
+      "decode_trials_seconds": [
+        0.058283
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "flac-5",
+      "source_bytes": 441044,
+      "archive_bytes": 238894,
+      "saved_percent": 45.834,
+      "encode_seconds": 0.064965,
+      "decode_seconds": 0.050106,
+      "encode_trials_seconds": [
+        0.064965
+      ],
+      "decode_trials_seconds": [
+        0.050106
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "flac-5",
+      "source_bytes": 2116844,
+      "archive_bytes": 981904,
+      "saved_percent": 53.615,
+      "encode_seconds": 0.097168,
+      "decode_seconds": 0.069858,
+      "encode_trials_seconds": [
+        0.097168
+      ],
+      "decode_trials_seconds": [
+        0.069858
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "flac-5",
+      "source_bytes": 2116844,
+      "archive_bytes": 669042,
+      "saved_percent": 68.394,
+      "encode_seconds": 0.086535,
+      "decode_seconds": 0.058383,
+      "encode_trials_seconds": [
+        0.086535
+      ],
+      "decode_trials_seconds": [
+        0.058383
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "flac-5",
+      "source_bytes": 2116844,
+      "archive_bytes": 830956,
+      "saved_percent": 60.746,
+      "encode_seconds": 0.071987,
+      "decode_seconds": 0.06478,
+      "encode_trials_seconds": [
+        0.071987
+      ],
+      "decode_trials_seconds": [
+        0.06478
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "flac-5",
+      "source_bytes": 2116844,
+      "archive_bytes": 903204,
+      "saved_percent": 57.333,
+      "encode_seconds": 0.073672,
+      "decode_seconds": 0.067341,
+      "encode_trials_seconds": [
+        0.073672
+      ],
+      "decode_trials_seconds": [
+        0.067341
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "flac-5",
+      "source_bytes": 441044,
+      "archive_bytes": 208020,
+      "saved_percent": 52.835,
+      "encode_seconds": 0.063101,
+      "decode_seconds": 0.052241,
+      "encode_trials_seconds": [
+        0.063101
+      ],
+      "decode_trials_seconds": [
+        0.052241
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "flac-5",
+      "source_bytes": 2116844,
+      "archive_bytes": 596507,
+      "saved_percent": 71.821,
+      "encode_seconds": 0.071958,
+      "decode_seconds": 0.059843,
+      "encode_trials_seconds": [
+        0.071958
+      ],
+      "decode_trials_seconds": [
+        0.059843
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "flac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 966681,
+      "saved_percent": 54.334,
+      "encode_seconds": 0.118655,
+      "decode_seconds": 0.060923,
+      "encode_trials_seconds": [
+        0.118655
+      ],
+      "decode_trials_seconds": [
+        0.060923
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "flac-8",
+      "source_bytes": 441044,
+      "archive_bytes": 196007,
+      "saved_percent": 55.558,
+      "encode_seconds": 0.054239,
+      "decode_seconds": 0.056367,
+      "encode_trials_seconds": [
+        0.054239
+      ],
+      "decode_trials_seconds": [
+        0.056367
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "flac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 707052,
+      "saved_percent": 66.599,
+      "encode_seconds": 0.117185,
+      "decode_seconds": 0.064539,
+      "encode_trials_seconds": [
+        0.117185
+      ],
+      "decode_trials_seconds": [
+        0.064539
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "flac-8",
+      "source_bytes": 1440044,
+      "archive_bytes": 401849,
+      "saved_percent": 72.095,
+      "encode_seconds": 0.077707,
+      "decode_seconds": 0.054925,
+      "encode_trials_seconds": [
+        0.077707
+      ],
+      "decode_trials_seconds": [
+        0.054925
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "flac-8",
+      "source_bytes": 1440044,
+      "archive_bytes": 307660,
+      "saved_percent": 78.635,
+      "encode_seconds": 0.076039,
+      "decode_seconds": 0.068932,
+      "encode_trials_seconds": [
+        0.076039
+      ],
+      "decode_trials_seconds": [
+        0.068932
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "flac-8",
+      "source_bytes": 441044,
+      "archive_bytes": 232908,
+      "saved_percent": 47.192,
+      "encode_seconds": 0.062728,
+      "decode_seconds": 0.054143,
+      "encode_trials_seconds": [
+        0.062728
+      ],
+      "decode_trials_seconds": [
+        0.054143
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "flac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 971489,
+      "saved_percent": 54.107,
+      "encode_seconds": 0.134871,
+      "decode_seconds": 0.080122,
+      "encode_trials_seconds": [
+        0.134871
+      ],
+      "decode_trials_seconds": [
+        0.080122
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "flac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 662378,
+      "saved_percent": 68.709,
+      "encode_seconds": 0.111607,
+      "decode_seconds": 0.063487,
+      "encode_trials_seconds": [
+        0.111607
+      ],
+      "decode_trials_seconds": [
+        0.063487
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "flac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 822241,
+      "saved_percent": 61.157,
+      "encode_seconds": 0.117035,
+      "decode_seconds": 0.065224,
+      "encode_trials_seconds": [
+        0.117035
+      ],
+      "decode_trials_seconds": [
+        0.065224
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "flac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 893379,
+      "saved_percent": 57.797,
+      "encode_seconds": 0.113381,
+      "decode_seconds": 0.066105,
+      "encode_trials_seconds": [
+        0.113381
+      ],
+      "decode_trials_seconds": [
+        0.066105
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "flac-8",
+      "source_bytes": 441044,
+      "archive_bytes": 198257,
+      "saved_percent": 55.048,
+      "encode_seconds": 0.063233,
+      "decode_seconds": 0.063252,
+      "encode_trials_seconds": [
+        0.063233
+      ],
+      "decode_trials_seconds": [
+        0.063252
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "flac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 591725,
+      "saved_percent": 72.047,
+      "encode_seconds": 0.10298,
+      "decode_seconds": 0.061097,
+      "encode_trials_seconds": [
+        0.10298
+      ],
+      "decode_trials_seconds": [
+        0.061097
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 2116844,
+      "archive_bytes": 966113,
+      "saved_percent": 54.361,
+      "encode_seconds": 1.324904,
+      "decode_seconds": 0.070777,
+      "encode_trials_seconds": [
+        1.324904
+      ],
+      "decode_trials_seconds": [
+        0.070777
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 441044,
+      "archive_bytes": 195910,
+      "saved_percent": 55.58,
+      "encode_seconds": 0.204174,
+      "decode_seconds": 0.056322,
+      "encode_trials_seconds": [
+        0.204174
+      ],
+      "decode_trials_seconds": [
+        0.056322
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 2116844,
+      "archive_bytes": 704450,
+      "saved_percent": 66.722,
+      "encode_seconds": 1.331484,
+      "decode_seconds": 0.066359,
+      "encode_trials_seconds": [
+        1.331484
+      ],
+      "decode_trials_seconds": [
+        0.066359
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 1440044,
+      "archive_bytes": 400466,
+      "saved_percent": 72.191,
+      "encode_seconds": 0.622517,
+      "decode_seconds": 0.06393,
+      "encode_trials_seconds": [
+        0.622517
+      ],
+      "decode_trials_seconds": [
+        0.06393
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 1440044,
+      "archive_bytes": 306940,
+      "saved_percent": 78.685,
+      "encode_seconds": 0.522827,
+      "decode_seconds": 0.054039,
+      "encode_trials_seconds": [
+        0.522827
+      ],
+      "decode_trials_seconds": [
+        0.054039
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 441044,
+      "archive_bytes": 232366,
+      "saved_percent": 47.315,
+      "encode_seconds": 0.203416,
+      "decode_seconds": 0.060527,
+      "encode_trials_seconds": [
+        0.203416
+      ],
+      "decode_trials_seconds": [
+        0.060527
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 2116844,
+      "archive_bytes": 969075,
+      "saved_percent": 54.221,
+      "encode_seconds": 1.369691,
+      "decode_seconds": 0.063352,
+      "encode_trials_seconds": [
+        1.369691
+      ],
+      "decode_trials_seconds": [
+        0.063352
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 2116844,
+      "archive_bytes": 661075,
+      "saved_percent": 68.771,
+      "encode_seconds": 1.317035,
+      "decode_seconds": 0.064961,
+      "encode_trials_seconds": [
+        1.317035
+      ],
+      "decode_trials_seconds": [
+        0.064961
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 2116844,
+      "archive_bytes": 821194,
+      "saved_percent": 61.207,
+      "encode_seconds": 1.219575,
+      "decode_seconds": 0.066041,
+      "encode_trials_seconds": [
+        1.219575
+      ],
+      "decode_trials_seconds": [
+        0.066041
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 2116844,
+      "archive_bytes": 892972,
+      "saved_percent": 57.816,
+      "encode_seconds": 1.347526,
+      "decode_seconds": 0.068534,
+      "encode_trials_seconds": [
+        1.347526
+      ],
+      "decode_trials_seconds": [
+        0.068534
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 441044,
+      "archive_bytes": 191865,
+      "saved_percent": 56.498,
+      "encode_seconds": 0.198931,
+      "decode_seconds": 0.056451,
+      "encode_trials_seconds": [
+        0.198931
+      ],
+      "decode_trials_seconds": [
+        0.056451
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "flac-8-exhaustive",
+      "source_bytes": 2116844,
+      "archive_bytes": 590188,
+      "saved_percent": 72.119,
+      "encode_seconds": 1.043533,
+      "decode_seconds": 0.067758,
+      "encode_trials_seconds": [
+        1.043533
+      ],
+      "decode_trials_seconds": [
+        0.067758
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "halac-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 967215,
+      "saved_percent": 54.309,
+      "encode_seconds": 0.097499,
+      "decode_seconds": 0.032806,
+      "encode_trials_seconds": [
+        0.097499
+      ],
+      "decode_trials_seconds": [
+        0.032806
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "halac-2",
+      "source_bytes": 441044,
+      "archive_bytes": 194304,
+      "saved_percent": 55.945,
+      "encode_seconds": 0.036646,
+      "decode_seconds": 0.026998,
+      "encode_trials_seconds": [
+        0.036646
+      ],
+      "decode_trials_seconds": [
+        0.026998
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "halac-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 700011,
+      "saved_percent": 66.931,
+      "encode_seconds": 0.050833,
+      "decode_seconds": 0.03597,
+      "encode_trials_seconds": [
+        0.050833
+      ],
+      "decode_trials_seconds": [
+        0.03597
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "halac-2",
+      "source_bytes": 1440044,
+      "archive_bytes": 395165,
+      "saved_percent": 72.559,
+      "encode_seconds": 0.039906,
+      "decode_seconds": 0.028454,
+      "encode_trials_seconds": [
+        0.039906
+      ],
+      "decode_trials_seconds": [
+        0.028454
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "halac-2",
+      "source_bytes": 1440044,
+      "archive_bytes": 307919,
+      "saved_percent": 78.617,
+      "encode_seconds": 0.039962,
+      "decode_seconds": 0.031854,
+      "encode_trials_seconds": [
+        0.039962
+      ],
+      "decode_trials_seconds": [
+        0.031854
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "halac-2",
+      "source_bytes": 441044,
+      "archive_bytes": 232880,
+      "saved_percent": 47.198,
+      "encode_seconds": 0.034283,
+      "decode_seconds": 0.02654,
+      "encode_trials_seconds": [
+        0.034283
+      ],
+      "decode_trials_seconds": [
+        0.02654
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "halac-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 959995,
+      "saved_percent": 54.65,
+      "encode_seconds": 0.047759,
+      "decode_seconds": 0.032422,
+      "encode_trials_seconds": [
+        0.047759
+      ],
+      "decode_trials_seconds": [
+        0.032422
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "halac-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 655104,
+      "saved_percent": 69.053,
+      "encode_seconds": 0.046789,
+      "decode_seconds": 0.034611,
+      "encode_trials_seconds": [
+        0.046789
+      ],
+      "decode_trials_seconds": [
+        0.034611
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "halac-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 823435,
+      "saved_percent": 61.101,
+      "encode_seconds": 0.056668,
+      "decode_seconds": 0.032195,
+      "encode_trials_seconds": [
+        0.056668
+      ],
+      "decode_trials_seconds": [
+        0.032195
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "halac-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 895364,
+      "saved_percent": 57.703,
+      "encode_seconds": 0.051991,
+      "decode_seconds": 0.037997,
+      "encode_trials_seconds": [
+        0.051991
+      ],
+      "decode_trials_seconds": [
+        0.037997
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "halac-2",
+      "source_bytes": 441044,
+      "archive_bytes": 192076,
+      "saved_percent": 56.45,
+      "encode_seconds": 0.039784,
+      "decode_seconds": 0.027022,
+      "encode_trials_seconds": [
+        0.039784
+      ],
+      "decode_trials_seconds": [
+        0.027022
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "halac-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 586596,
+      "saved_percent": 72.289,
+      "encode_seconds": 0.052086,
+      "decode_seconds": 0.032996,
+      "encode_trials_seconds": [
+        0.052086
+      ],
+      "decode_trials_seconds": [
+        0.032996
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "halac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 876180,
+      "saved_percent": 58.609,
+      "encode_seconds": 0.182237,
+      "decode_seconds": 0.092236,
+      "encode_trials_seconds": [
+        0.182237
+      ],
+      "decode_trials_seconds": [
+        0.092236
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "halac-8",
+      "source_bytes": 441044,
+      "archive_bytes": 186613,
+      "saved_percent": 57.688,
+      "encode_seconds": 0.064867,
+      "decode_seconds": 0.039891,
+      "encode_trials_seconds": [
+        0.064867
+      ],
+      "decode_trials_seconds": [
+        0.039891
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "halac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 661656,
+      "saved_percent": 68.743,
+      "encode_seconds": 0.169368,
+      "decode_seconds": 0.092402,
+      "encode_trials_seconds": [
+        0.169368
+      ],
+      "decode_trials_seconds": [
+        0.092402
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "halac-8",
+      "source_bytes": 1440044,
+      "archive_bytes": 381347,
+      "saved_percent": 73.518,
+      "encode_seconds": 0.126216,
+      "decode_seconds": 0.068039,
+      "encode_trials_seconds": [
+        0.126216
+      ],
+      "decode_trials_seconds": [
+        0.068039
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "halac-8",
+      "source_bytes": 1440044,
+      "archive_bytes": 294822,
+      "saved_percent": 79.527,
+      "encode_seconds": 0.119932,
+      "decode_seconds": 0.066747,
+      "encode_trials_seconds": [
+        0.119932
+      ],
+      "decode_trials_seconds": [
+        0.066747
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "halac-8",
+      "source_bytes": 441044,
+      "archive_bytes": 218870,
+      "saved_percent": 50.375,
+      "encode_seconds": 0.061104,
+      "decode_seconds": 0.038015,
+      "encode_trials_seconds": [
+        0.061104
+      ],
+      "decode_trials_seconds": [
+        0.038015
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "halac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 898043,
+      "saved_percent": 57.576,
+      "encode_seconds": 0.175654,
+      "decode_seconds": 0.090219,
+      "encode_trials_seconds": [
+        0.175654
+      ],
+      "decode_trials_seconds": [
+        0.090219
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "halac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 621946,
+      "saved_percent": 70.619,
+      "encode_seconds": 0.170606,
+      "decode_seconds": 0.096162,
+      "encode_trials_seconds": [
+        0.170606
+      ],
+      "decode_trials_seconds": [
+        0.096162
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "halac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 700380,
+      "saved_percent": 66.914,
+      "encode_seconds": 0.161463,
+      "decode_seconds": 0.085284,
+      "encode_trials_seconds": [
+        0.161463
+      ],
+      "decode_trials_seconds": [
+        0.085284
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "halac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 847222,
+      "saved_percent": 59.977,
+      "encode_seconds": 0.212227,
+      "decode_seconds": 0.097933,
+      "encode_trials_seconds": [
+        0.212227
+      ],
+      "decode_trials_seconds": [
+        0.097933
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "halac-8",
+      "source_bytes": 441044,
+      "archive_bytes": 165019,
+      "saved_percent": 62.584,
+      "encode_seconds": 0.065377,
+      "decode_seconds": 0.042,
+      "encode_trials_seconds": [
+        0.065377
+      ],
+      "decode_trials_seconds": [
+        0.042
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "halac-8",
+      "source_bytes": 2116844,
+      "archive_bytes": 503507,
+      "saved_percent": 76.214,
+      "encode_seconds": 0.155767,
+      "decode_seconds": 0.08694,
+      "encode_trials_seconds": [
+        0.155767
+      ],
+      "decode_trials_seconds": [
+        0.08694
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 2116844,
+      "archive_bytes": 904908,
+      "stage_bytes": [
+        925129,
+        917056,
+        913567,
+        909033,
+        904914,
+        904908
+      ],
+      "stage_seconds": [
+        22.658744,
+        1.428243,
+        4.350957,
+        5.687861,
+        14.207498,
+        1.510584
+      ],
+      "encode_seconds": 49.843886999999995,
+      "decode_seconds": 0.711316,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 441044,
+      "archive_bytes": 184853,
+      "stage_bytes": [
+        186991,
+        185777,
+        185777,
+        185777,
+        185229,
+        184853
+      ],
+      "stage_seconds": [
+        4.840476,
+        0.281931,
+        0.936273,
+        1.105789,
+        3.889742,
+        0.250499
+      ],
+      "encode_seconds": 11.30471,
+      "decode_seconds": 0.10653,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 2116844,
+      "archive_bytes": 856225,
+      "stage_bytes": [
+        902104,
+        858167,
+        858142,
+        858129,
+        856919,
+        856225
+      ],
+      "stage_seconds": [
+        22.786666,
+        1.319543,
+        4.072837,
+        5.193113,
+        9.242949,
+        1.211504
+      ],
+      "encode_seconds": 43.826612,
+      "decode_seconds": 0.535077,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 1440044,
+      "archive_bytes": 364811,
+      "stage_bytes": [
+        369707,
+        365111,
+        365111,
+        365111,
+        364811,
+        364811
+      ],
+      "stage_seconds": [
+        14.886108,
+        0.657704,
+        2.440898,
+        3.157935,
+        8.724706,
+        0.62895
+      ],
+      "encode_seconds": 30.496301,
+      "decode_seconds": 0.240455,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 1440044,
+      "archive_bytes": 282271,
+      "stage_bytes": [
+        288752,
+        282930,
+        282930,
+        282904,
+        282271,
+        282271
+      ],
+      "stage_seconds": [
+        14.478696,
+        0.455449,
+        2.241222,
+        2.724171,
+        4.981674,
+        0.414684
+      ],
+      "encode_seconds": 25.295896,
+      "decode_seconds": 0.154649,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 441044,
+      "archive_bytes": 211509,
+      "stage_bytes": [
+        214841,
+        213136,
+        213136,
+        213136,
+        212301,
+        211509
+      ],
+      "stage_seconds": [
+        4.82557,
+        0.335077,
+        0.946631,
+        1.180109,
+        4.959177,
+        0.330998
+      ],
+      "encode_seconds": 12.577562,
+      "decode_seconds": 0.143802,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 2116844,
+      "archive_bytes": 969206,
+      "stage_bytes": [
+        985962,
+        974406,
+        974406,
+        974406,
+        973476,
+        969206
+      ],
+      "stage_seconds": [
+        22.669399,
+        1.357406,
+        4.080576,
+        4.893297,
+        9.625143,
+        1.179597
+      ],
+      "encode_seconds": 43.805417999999996,
+      "decode_seconds": 0.491925,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 2116844,
+      "archive_bytes": 802790,
+      "stage_bytes": [
+        842680,
+        804664,
+        804664,
+        804664,
+        803489,
+        802790
+      ],
+      "stage_seconds": [
+        22.963625,
+        1.306332,
+        3.459724,
+        4.770845,
+        10.726958,
+        1.121816
+      ],
+      "encode_seconds": 44.3493,
+      "decode_seconds": 0.473307,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 2116844,
+      "archive_bytes": 744543,
+      "stage_bytes": [
+        772973,
+        758139,
+        754116,
+        754116,
+        745255,
+        744543
+      ],
+      "stage_seconds": [
+        22.549616,
+        1.403436,
+        3.719667,
+        4.703878,
+        15.011908,
+        1.67211
+      ],
+      "encode_seconds": 49.060615,
+      "decode_seconds": 0.736703,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 2116844,
+      "archive_bytes": 860676,
+      "stage_bytes": [
+        872312,
+        863270,
+        863264,
+        863264,
+        860676,
+        860676
+      ],
+      "stage_seconds": [
+        22.423042,
+        1.295945,
+        3.908907,
+        5.048039,
+        12.112187,
+        1.236162
+      ],
+      "encode_seconds": 46.024282,
+      "decode_seconds": 0.546495,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 441044,
+      "archive_bytes": 204840,
+      "stage_bytes": [
+        211268,
+        208300,
+        208300,
+        208300,
+        205911,
+        204840
+      ],
+      "stage_seconds": [
+        4.855088,
+        0.348424,
+        0.951202,
+        1.156945,
+        4.971533,
+        0.298295
+      ],
+      "encode_seconds": 12.581487000000001,
+      "decode_seconds": 0.136759,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "mnimi-lifting",
+      "source_bytes": 2116844,
+      "archive_bytes": 552139,
+      "stage_bytes": [
+        569360,
+        561339,
+        560926,
+        557123,
+        552139,
+        552139
+      ],
+      "stage_seconds": [
+        21.742112,
+        0.913981,
+        2.87724,
+        3.503463,
+        6.957702,
+        0.809627
+      ],
+      "encode_seconds": 36.804125,
+      "decode_seconds": 0.327442,
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "sac-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 821473,
+      "saved_percent": 61.194,
+      "encode_seconds": 152.301438,
+      "decode_seconds": 24.109636,
+      "encode_trials_seconds": [
+        152.301438
+      ],
+      "decode_trials_seconds": [
+        24.109636
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "sac-high",
+      "source_bytes": 441044,
+      "archive_bytes": 178354,
+      "saved_percent": 59.561,
+      "encode_seconds": 31.320067,
+      "decode_seconds": 2.687111,
+      "encode_trials_seconds": [
+        31.320067
+      ],
+      "decode_trials_seconds": [
+        2.687111
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "sac-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 570841,
+      "saved_percent": 73.033,
+      "encode_seconds": 191.163993,
+      "decode_seconds": 40.387296,
+      "encode_trials_seconds": [
+        191.163993
+      ],
+      "decode_trials_seconds": [
+        40.387296
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "sac-high",
+      "source_bytes": 1440044,
+      "archive_bytes": 347686,
+      "saved_percent": 75.856,
+      "encode_seconds": 79.620061,
+      "decode_seconds": 12.094379,
+      "encode_trials_seconds": [
+        79.620061
+      ],
+      "decode_trials_seconds": [
+        12.094379
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "sac-high",
+      "source_bytes": 1440044,
+      "archive_bytes": 269578,
+      "saved_percent": 81.28,
+      "encode_seconds": 68.842106,
+      "decode_seconds": 11.195068,
+      "encode_trials_seconds": [
+        68.842106
+      ],
+      "decode_trials_seconds": [
+        11.195068
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "sac-high",
+      "source_bytes": 441044,
+      "archive_bytes": 202737,
+      "saved_percent": 54.032,
+      "encode_seconds": 47.854393,
+      "decode_seconds": 5.939928,
+      "encode_trials_seconds": [
+        47.854393
+      ],
+      "decode_trials_seconds": [
+        5.939928
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "sac-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 692424,
+      "saved_percent": 67.29,
+      "encode_seconds": 251.272046,
+      "decode_seconds": 43.133731,
+      "encode_trials_seconds": [
+        251.272046
+      ],
+      "decode_trials_seconds": [
+        43.133731
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "sac-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 549973,
+      "saved_percent": 74.019,
+      "encode_seconds": 127.963859,
+      "decode_seconds": 24.40138,
+      "encode_trials_seconds": [
+        127.963859
+      ],
+      "decode_trials_seconds": [
+        24.40138
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "sac-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 614649,
+      "saved_percent": 70.964,
+      "encode_seconds": 121.365205,
+      "decode_seconds": 18.017716,
+      "encode_trials_seconds": [
+        121.365205
+      ],
+      "decode_trials_seconds": [
+        18.017716
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "sac-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 809481,
+      "saved_percent": 61.76,
+      "encode_seconds": 167.770499,
+      "decode_seconds": 34.24486,
+      "encode_trials_seconds": [
+        167.770499
+      ],
+      "decode_trials_seconds": [
+        34.24486
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "sac-high",
+      "source_bytes": 441044,
+      "archive_bytes": 156580,
+      "saved_percent": 64.498,
+      "encode_seconds": 57.037146,
+      "decode_seconds": 4.807674,
+      "encode_trials_seconds": [
+        57.037146
+      ],
+      "decode_trials_seconds": [
+        4.807674
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "sac-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 458961,
+      "saved_percent": 78.319,
+      "encode_seconds": 122.476097,
+      "decode_seconds": 22.542388,
+      "encode_trials_seconds": [
+        122.476097
+      ],
+      "decode_trials_seconds": [
+        22.542388
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "sac-normal",
+      "source_bytes": 2116844,
+      "archive_bytes": 844166,
+      "saved_percent": 60.121,
+      "encode_seconds": 10.041252,
+      "decode_seconds": 11.338982,
+      "encode_trials_seconds": [
+        10.041252
+      ],
+      "decode_trials_seconds": [
+        11.338982
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "sac-normal",
+      "source_bytes": 441044,
+      "archive_bytes": 178718,
+      "saved_percent": 59.478,
+      "encode_seconds": 2.465215,
+      "decode_seconds": 2.586566,
+      "encode_trials_seconds": [
+        2.465215
+      ],
+      "decode_trials_seconds": [
+        2.586566
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "sac-normal",
+      "source_bytes": 2116844,
+      "archive_bytes": 573431,
+      "saved_percent": 72.911,
+      "encode_seconds": 10.71425,
+      "decode_seconds": 10.389693,
+      "encode_trials_seconds": [
+        10.71425
+      ],
+      "decode_trials_seconds": [
+        10.389693
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "sac-normal",
+      "source_bytes": 1440044,
+      "archive_bytes": 348972,
+      "saved_percent": 75.767,
+      "encode_seconds": 6.000761,
+      "decode_seconds": 6.899462,
+      "encode_trials_seconds": [
+        6.000761
+      ],
+      "decode_trials_seconds": [
+        6.899462
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "sac-normal",
+      "source_bytes": 1440044,
+      "archive_bytes": 270148,
+      "saved_percent": 81.24,
+      "encode_seconds": 5.938852,
+      "decode_seconds": 5.474902,
+      "encode_trials_seconds": [
+        5.938852
+      ],
+      "decode_trials_seconds": [
+        5.474902
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "sac-normal",
+      "source_bytes": 441044,
+      "archive_bytes": 206008,
+      "saved_percent": 53.291,
+      "encode_seconds": 4.041153,
+      "decode_seconds": 2.546013,
+      "encode_trials_seconds": [
+        4.041153
+      ],
+      "decode_trials_seconds": [
+        2.546013
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "sac-normal",
+      "source_bytes": 2116844,
+      "archive_bytes": 698677,
+      "saved_percent": 66.994,
+      "encode_seconds": 10.740583,
+      "decode_seconds": 10.445873,
+      "encode_trials_seconds": [
+        10.740583
+      ],
+      "decode_trials_seconds": [
+        10.445873
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "sac-normal",
+      "source_bytes": 2116844,
+      "archive_bytes": 553992,
+      "saved_percent": 73.829,
+      "encode_seconds": 10.817097,
+      "decode_seconds": 10.3345,
+      "encode_trials_seconds": [
+        10.817097
+      ],
+      "decode_trials_seconds": [
+        10.3345
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "sac-normal",
+      "source_bytes": 2116844,
+      "archive_bytes": 636878,
+      "saved_percent": 69.914,
+      "encode_seconds": 10.796065,
+      "decode_seconds": 10.690277,
+      "encode_trials_seconds": [
+        10.796065
+      ],
+      "decode_trials_seconds": [
+        10.690277
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "sac-normal",
+      "source_bytes": 2116844,
+      "archive_bytes": 822490,
+      "saved_percent": 61.145,
+      "encode_seconds": 10.32065,
+      "decode_seconds": 9.003299,
+      "encode_trials_seconds": [
+        10.32065
+      ],
+      "decode_trials_seconds": [
+        9.003299
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "sac-normal",
+      "source_bytes": 441044,
+      "archive_bytes": 157794,
+      "saved_percent": 64.223,
+      "encode_seconds": 2.119388,
+      "decode_seconds": 2.029039,
+      "encode_trials_seconds": [
+        2.119388
+      ],
+      "decode_trials_seconds": [
+        2.029039
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "sac-normal",
+      "source_bytes": 2116844,
+      "archive_bytes": 460281,
+      "saved_percent": 78.256,
+      "encode_seconds": 12.570623,
+      "decode_seconds": 9.515715,
+      "encode_trials_seconds": [
+        12.570623
+      ],
+      "decode_trials_seconds": [
+        9.515715
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "shorten-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 1017117,
+      "saved_percent": 51.951,
+      "encode_seconds": 0.095803,
+      "decode_seconds": 0.073575,
+      "encode_trials_seconds": [
+        0.095803
+      ],
+      "decode_trials_seconds": [
+        0.073575
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "shorten-2",
+      "source_bytes": 441044,
+      "archive_bytes": 212949,
+      "saved_percent": 51.717,
+      "encode_seconds": 0.045695,
+      "decode_seconds": 0.041219,
+      "encode_trials_seconds": [
+        0.045695
+      ],
+      "decode_trials_seconds": [
+        0.041219
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "shorten-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 984377,
+      "saved_percent": 53.498,
+      "encode_seconds": 0.092618,
+      "decode_seconds": 0.070974,
+      "encode_trials_seconds": [
+        0.092618
+      ],
+      "decode_trials_seconds": [
+        0.070974
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "shorten-2",
+      "source_bytes": 1440044,
+      "archive_bytes": 407777,
+      "saved_percent": 71.683,
+      "encode_seconds": 0.073681,
+      "decode_seconds": 0.060001,
+      "encode_trials_seconds": [
+        0.073681
+      ],
+      "decode_trials_seconds": [
+        0.060001
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "shorten-2",
+      "source_bytes": 1440044,
+      "archive_bytes": 314589,
+      "saved_percent": 78.154,
+      "encode_seconds": 0.072599,
+      "decode_seconds": 0.054157,
+      "encode_trials_seconds": [
+        0.072599
+      ],
+      "decode_trials_seconds": [
+        0.054157
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "shorten-2",
+      "source_bytes": 441044,
+      "archive_bytes": 239501,
+      "saved_percent": 45.697,
+      "encode_seconds": 0.051104,
+      "decode_seconds": 0.044843,
+      "encode_trials_seconds": [
+        0.051104
+      ],
+      "decode_trials_seconds": [
+        0.044843
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "shorten-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 1062125,
+      "saved_percent": 49.825,
+      "encode_seconds": 0.099392,
+      "decode_seconds": 0.075785,
+      "encode_trials_seconds": [
+        0.099392
+      ],
+      "decode_trials_seconds": [
+        0.075785
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "shorten-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 929545,
+      "saved_percent": 56.088,
+      "encode_seconds": 0.096131,
+      "decode_seconds": 0.071381,
+      "encode_trials_seconds": [
+        0.096131
+      ],
+      "decode_trials_seconds": [
+        0.071381
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "shorten-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 869973,
+      "saved_percent": 58.902,
+      "encode_seconds": 0.102826,
+      "decode_seconds": 0.077198,
+      "encode_trials_seconds": [
+        0.102826
+      ],
+      "decode_trials_seconds": [
+        0.077198
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "shorten-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 955077,
+      "saved_percent": 54.882,
+      "encode_seconds": 0.091209,
+      "decode_seconds": 0.067767,
+      "encode_trials_seconds": [
+        0.091209
+      ],
+      "decode_trials_seconds": [
+        0.067767
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "shorten-2",
+      "source_bytes": 441044,
+      "archive_bytes": 317449,
+      "saved_percent": 28.023,
+      "encode_seconds": 0.059325,
+      "decode_seconds": 0.049291,
+      "encode_trials_seconds": [
+        0.059325
+      ],
+      "decode_trials_seconds": [
+        0.049291
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "shorten-2",
+      "source_bytes": 2116844,
+      "archive_bytes": 663685,
+      "saved_percent": 68.647,
+      "encode_seconds": 0.079557,
+      "decode_seconds": 0.057659,
+      "encode_trials_seconds": [
+        0.079557
+      ],
+      "decode_trials_seconds": [
+        0.057659
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "srla-0",
+      "source_bytes": 2116844,
+      "archive_bytes": 1236351,
+      "saved_percent": 41.595,
+      "encode_seconds": 0.331644,
+      "decode_seconds": 0.043133,
+      "encode_trials_seconds": [
+        0.331644
+      ],
+      "decode_trials_seconds": [
+        0.043133
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "srla-0",
+      "source_bytes": 441044,
+      "archive_bytes": 264083,
+      "saved_percent": 40.123,
+      "encode_seconds": 0.057378,
+      "decode_seconds": 0.031789,
+      "encode_trials_seconds": [
+        0.057378
+      ],
+      "decode_trials_seconds": [
+        0.031789
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "srla-0",
+      "source_bytes": 2116844,
+      "archive_bytes": 873131,
+      "saved_percent": 58.753,
+      "encode_seconds": 0.281841,
+      "decode_seconds": 0.039564,
+      "encode_trials_seconds": [
+        0.281841
+      ],
+      "decode_trials_seconds": [
+        0.039564
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "srla-0",
+      "source_bytes": 1440044,
+      "archive_bytes": 435836,
+      "saved_percent": 69.735,
+      "encode_seconds": 0.133172,
+      "decode_seconds": 0.037676,
+      "encode_trials_seconds": [
+        0.133172
+      ],
+      "decode_trials_seconds": [
+        0.037676
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "srla-0",
+      "source_bytes": 1440044,
+      "archive_bytes": 335958,
+      "saved_percent": 76.67,
+      "encode_seconds": 0.146295,
+      "decode_seconds": 0.034399,
+      "encode_trials_seconds": [
+        0.146295
+      ],
+      "decode_trials_seconds": [
+        0.034399
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "srla-0",
+      "source_bytes": 441044,
+      "archive_bytes": 242794,
+      "saved_percent": 44.95,
+      "encode_seconds": 0.056497,
+      "decode_seconds": 0.032039,
+      "encode_trials_seconds": [
+        0.056497
+      ],
+      "decode_trials_seconds": [
+        0.032039
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "srla-0",
+      "source_bytes": 2116844,
+      "archive_bytes": 1045011,
+      "saved_percent": 50.634,
+      "encode_seconds": 0.280283,
+      "decode_seconds": 0.04242,
+      "encode_trials_seconds": [
+        0.280283
+      ],
+      "decode_trials_seconds": [
+        0.04242
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "srla-0",
+      "source_bytes": 2116844,
+      "archive_bytes": 748850,
+      "saved_percent": 64.624,
+      "encode_seconds": 0.299943,
+      "decode_seconds": 0.050534,
+      "encode_trials_seconds": [
+        0.299943
+      ],
+      "decode_trials_seconds": [
+        0.050534
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "srla-0",
+      "source_bytes": 2116844,
+      "archive_bytes": 907800,
+      "saved_percent": 57.115,
+      "encode_seconds": 0.270256,
+      "decode_seconds": 0.038809,
+      "encode_trials_seconds": [
+        0.270256
+      ],
+      "decode_trials_seconds": [
+        0.038809
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "srla-0",
+      "source_bytes": 2116844,
+      "archive_bytes": 1210172,
+      "saved_percent": 42.831,
+      "encode_seconds": 0.299133,
+      "decode_seconds": 0.038707,
+      "encode_trials_seconds": [
+        0.299133
+      ],
+      "decode_trials_seconds": [
+        0.038707
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "srla-0",
+      "source_bytes": 441044,
+      "archive_bytes": 339571,
+      "saved_percent": 23.007,
+      "encode_seconds": 0.056689,
+      "decode_seconds": 0.026493,
+      "encode_trials_seconds": [
+        0.056689
+      ],
+      "decode_trials_seconds": [
+        0.026493
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "srla-0",
+      "source_bytes": 2116844,
+      "archive_bytes": 852374,
+      "saved_percent": 59.734,
+      "encode_seconds": 0.258776,
+      "decode_seconds": 0.059562,
+      "encode_trials_seconds": [
+        0.258776
+      ],
+      "decode_trials_seconds": [
+        0.059562
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "srla-4",
+      "source_bytes": 2116844,
+      "archive_bytes": 924773,
+      "saved_percent": 56.314,
+      "encode_seconds": 0.351217,
+      "decode_seconds": 0.088337,
+      "encode_trials_seconds": [
+        0.351217
+      ],
+      "decode_trials_seconds": [
+        0.088337
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "srla-4",
+      "source_bytes": 441044,
+      "archive_bytes": 185335,
+      "saved_percent": 57.978,
+      "encode_seconds": 0.065216,
+      "decode_seconds": 0.031945,
+      "encode_trials_seconds": [
+        0.065216
+      ],
+      "decode_trials_seconds": [
+        0.031945
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "srla-4",
+      "source_bytes": 2116844,
+      "archive_bytes": 679095,
+      "saved_percent": 67.919,
+      "encode_seconds": 0.364883,
+      "decode_seconds": 0.048834,
+      "encode_trials_seconds": [
+        0.364883
+      ],
+      "decode_trials_seconds": [
+        0.048834
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "srla-4",
+      "source_bytes": 1440044,
+      "archive_bytes": 381157,
+      "saved_percent": 73.532,
+      "encode_seconds": 0.153627,
+      "decode_seconds": 0.039208,
+      "encode_trials_seconds": [
+        0.153627
+      ],
+      "decode_trials_seconds": [
+        0.039208
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "srla-4",
+      "source_bytes": 1440044,
+      "archive_bytes": 292957,
+      "saved_percent": 79.656,
+      "encode_seconds": 0.186481,
+      "decode_seconds": 0.039223,
+      "encode_trials_seconds": [
+        0.186481
+      ],
+      "decode_trials_seconds": [
+        0.039223
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "srla-4",
+      "source_bytes": 441044,
+      "archive_bytes": 216801,
+      "saved_percent": 50.844,
+      "encode_seconds": 0.064889,
+      "decode_seconds": 0.033807,
+      "encode_trials_seconds": [
+        0.064889
+      ],
+      "decode_trials_seconds": [
+        0.033807
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "srla-4",
+      "source_bytes": 2116844,
+      "archive_bytes": 940079,
+      "saved_percent": 55.591,
+      "encode_seconds": 0.35676,
+      "decode_seconds": 0.05083,
+      "encode_trials_seconds": [
+        0.35676
+      ],
+      "decode_trials_seconds": [
+        0.05083
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "srla-4",
+      "source_bytes": 2116844,
+      "archive_bytes": 628722,
+      "saved_percent": 70.299,
+      "encode_seconds": 0.396844,
+      "decode_seconds": 0.050924,
+      "encode_trials_seconds": [
+        0.396844
+      ],
+      "decode_trials_seconds": [
+        0.050924
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "srla-4",
+      "source_bytes": 2116844,
+      "archive_bytes": 765734,
+      "saved_percent": 63.827,
+      "encode_seconds": 0.367446,
+      "decode_seconds": 0.047391,
+      "encode_trials_seconds": [
+        0.367446
+      ],
+      "decode_trials_seconds": [
+        0.047391
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "srla-4",
+      "source_bytes": 2116844,
+      "archive_bytes": 858955,
+      "saved_percent": 59.423,
+      "encode_seconds": 0.37443,
+      "decode_seconds": 0.048647,
+      "encode_trials_seconds": [
+        0.37443
+      ],
+      "decode_trials_seconds": [
+        0.048647
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "srla-4",
+      "source_bytes": 441044,
+      "archive_bytes": 236524,
+      "saved_percent": 46.372,
+      "encode_seconds": 0.068053,
+      "decode_seconds": 0.029446,
+      "encode_trials_seconds": [
+        0.068053
+      ],
+      "decode_trials_seconds": [
+        0.029446
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "srla-4",
+      "source_bytes": 2116844,
+      "archive_bytes": 524028,
+      "saved_percent": 75.245,
+      "encode_seconds": 0.392279,
+      "decode_seconds": 0.057212,
+      "encode_trials_seconds": [
+        0.392279
+      ],
+      "decode_trials_seconds": [
+        0.057212
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "tak-max",
+      "source_bytes": 2116844,
+      "archive_bytes": 882578,
+      "saved_percent": 58.307,
+      "encode_seconds": 0.188991,
+      "decode_seconds": 0.071711,
+      "encode_trials_seconds": [
+        0.188991
+      ],
+      "decode_trials_seconds": [
+        0.071711
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "tak-max",
+      "source_bytes": 441044,
+      "archive_bytes": 181156,
+      "saved_percent": 58.926,
+      "encode_seconds": 0.061403,
+      "decode_seconds": 0.045499,
+      "encode_trials_seconds": [
+        0.061403
+      ],
+      "decode_trials_seconds": [
+        0.045499
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "tak-max",
+      "source_bytes": 2116844,
+      "archive_bytes": 609239,
+      "saved_percent": 71.219,
+      "encode_seconds": 0.213618,
+      "decode_seconds": 0.059063,
+      "encode_trials_seconds": [
+        0.213618
+      ],
+      "decode_trials_seconds": [
+        0.059063
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "tak-max",
+      "source_bytes": 1440044,
+      "archive_bytes": 365809,
+      "saved_percent": 74.597,
+      "encode_seconds": 0.201267,
+      "decode_seconds": 0.055264,
+      "encode_trials_seconds": [
+        0.201267
+      ],
+      "decode_trials_seconds": [
+        0.055264
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "tak-max",
+      "source_bytes": 1440044,
+      "archive_bytes": 281870,
+      "saved_percent": 80.426,
+      "encode_seconds": 0.182382,
+      "decode_seconds": 0.054828,
+      "encode_trials_seconds": [
+        0.182382
+      ],
+      "decode_trials_seconds": [
+        0.054828
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "tak-max",
+      "source_bytes": 441044,
+      "archive_bytes": 209769,
+      "saved_percent": 52.438,
+      "encode_seconds": 0.077433,
+      "decode_seconds": 0.044188,
+      "encode_trials_seconds": [
+        0.077433
+      ],
+      "decode_trials_seconds": [
+        0.044188
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "tak-max",
+      "source_bytes": 2116844,
+      "archive_bytes": 737964,
+      "saved_percent": 65.138,
+      "encode_seconds": 0.205099,
+      "decode_seconds": 0.069472,
+      "encode_trials_seconds": [
+        0.205099
+      ],
+      "decode_trials_seconds": [
+        0.069472
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "tak-max",
+      "source_bytes": 2116844,
+      "archive_bytes": 585359,
+      "saved_percent": 72.348,
+      "encode_seconds": 0.220674,
+      "decode_seconds": 0.067466,
+      "encode_trials_seconds": [
+        0.220674
+      ],
+      "decode_trials_seconds": [
+        0.067466
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "tak-max",
+      "source_bytes": 2116844,
+      "archive_bytes": 712673,
+      "saved_percent": 66.333,
+      "encode_seconds": 0.201284,
+      "decode_seconds": 0.068104,
+      "encode_trials_seconds": [
+        0.201284
+      ],
+      "decode_trials_seconds": [
+        0.068104
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "tak-max",
+      "source_bytes": 2116844,
+      "archive_bytes": 840208,
+      "saved_percent": 60.308,
+      "encode_seconds": 0.204409,
+      "decode_seconds": 0.065254,
+      "encode_trials_seconds": [
+        0.204409
+      ],
+      "decode_trials_seconds": [
+        0.065254
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "tak-max",
+      "source_bytes": 441044,
+      "archive_bytes": 162507,
+      "saved_percent": 63.154,
+      "encode_seconds": 0.069067,
+      "decode_seconds": 0.052294,
+      "encode_trials_seconds": [
+        0.069067
+      ],
+      "decode_trials_seconds": [
+        0.052294
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "tak-max",
+      "source_bytes": 2116844,
+      "archive_bytes": 497203,
+      "saved_percent": 76.512,
+      "encode_seconds": 0.172596,
+      "decode_seconds": 0.060608,
+      "encode_trials_seconds": [
+        0.172596
+      ],
+      "decode_trials_seconds": [
+        0.060608
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "wavpack",
+      "source_bytes": 2116844,
+      "archive_bytes": 969860,
+      "saved_percent": 54.184,
+      "encode_seconds": 0.107382,
+      "decode_seconds": 0.085626,
+      "encode_trials_seconds": [
+        0.107382
+      ],
+      "decode_trials_seconds": [
+        0.085626
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "wavpack",
+      "source_bytes": 441044,
+      "archive_bytes": 189572,
+      "saved_percent": 57.017,
+      "encode_seconds": 0.03988,
+      "decode_seconds": 0.039494,
+      "encode_trials_seconds": [
+        0.03988
+      ],
+      "decode_trials_seconds": [
+        0.039494
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "wavpack",
+      "source_bytes": 2116844,
+      "archive_bytes": 707778,
+      "saved_percent": 66.564,
+      "encode_seconds": 0.062704,
+      "decode_seconds": 0.045284,
+      "encode_trials_seconds": [
+        0.062704
+      ],
+      "decode_trials_seconds": [
+        0.045284
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "wavpack",
+      "source_bytes": 1440044,
+      "archive_bytes": 392388,
+      "saved_percent": 72.752,
+      "encode_seconds": 0.058788,
+      "decode_seconds": 0.049777,
+      "encode_trials_seconds": [
+        0.058788
+      ],
+      "decode_trials_seconds": [
+        0.049777
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "wavpack",
+      "source_bytes": 1440044,
+      "archive_bytes": 310264,
+      "saved_percent": 78.455,
+      "encode_seconds": 0.054225,
+      "decode_seconds": 0.045083,
+      "encode_trials_seconds": [
+        0.054225
+      ],
+      "decode_trials_seconds": [
+        0.045083
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "wavpack",
+      "source_bytes": 441044,
+      "archive_bytes": 230874,
+      "saved_percent": 47.653,
+      "encode_seconds": 0.041705,
+      "decode_seconds": 0.03647,
+      "encode_trials_seconds": [
+        0.041705
+      ],
+      "decode_trials_seconds": [
+        0.03647
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "wavpack",
+      "source_bytes": 2116844,
+      "archive_bytes": 965276,
+      "saved_percent": 54.4,
+      "encode_seconds": 0.06113,
+      "decode_seconds": 0.049,
+      "encode_trials_seconds": [
+        0.06113
+      ],
+      "decode_trials_seconds": [
+        0.049
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "wavpack",
+      "source_bytes": 2116844,
+      "archive_bytes": 659994,
+      "saved_percent": 68.822,
+      "encode_seconds": 0.05234,
+      "decode_seconds": 0.046111,
+      "encode_trials_seconds": [
+        0.05234
+      ],
+      "decode_trials_seconds": [
+        0.046111
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "wavpack",
+      "source_bytes": 2116844,
+      "archive_bytes": 827956,
+      "saved_percent": 60.887,
+      "encode_seconds": 0.056384,
+      "decode_seconds": 0.042261,
+      "encode_trials_seconds": [
+        0.056384
+      ],
+      "decode_trials_seconds": [
+        0.042261
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "wavpack",
+      "source_bytes": 2116844,
+      "archive_bytes": 906806,
+      "saved_percent": 57.162,
+      "encode_seconds": 0.0593,
+      "decode_seconds": 0.051889,
+      "encode_trials_seconds": [
+        0.0593
+      ],
+      "decode_trials_seconds": [
+        0.051889
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "wavpack",
+      "source_bytes": 441044,
+      "archive_bytes": 239744,
+      "saved_percent": 45.642,
+      "encode_seconds": 0.041844,
+      "decode_seconds": 0.042011,
+      "encode_trials_seconds": [
+        0.041844
+      ],
+      "decode_trials_seconds": [
+        0.042011
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "wavpack",
+      "source_bytes": 2116844,
+      "archive_bytes": 604836,
+      "saved_percent": 71.427,
+      "encode_seconds": 0.051207,
+      "decode_seconds": 0.041537,
+      "encode_trials_seconds": [
+        0.051207
+      ],
+      "decode_trials_seconds": [
+        0.041537
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 962718,
+      "saved_percent": 54.521,
+      "encode_seconds": 0.064793,
+      "decode_seconds": 0.046927,
+      "encode_trials_seconds": [
+        0.064793
+      ],
+      "decode_trials_seconds": [
+        0.046927
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 441044,
+      "archive_bytes": 187238,
+      "saved_percent": 57.547,
+      "encode_seconds": 0.04231,
+      "decode_seconds": 0.036905,
+      "encode_trials_seconds": [
+        0.04231
+      ],
+      "decode_trials_seconds": [
+        0.036905
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 683476,
+      "saved_percent": 67.713,
+      "encode_seconds": 0.063632,
+      "decode_seconds": 0.044911,
+      "encode_trials_seconds": [
+        0.063632
+      ],
+      "decode_trials_seconds": [
+        0.044911
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 1440044,
+      "archive_bytes": 391382,
+      "saved_percent": 72.822,
+      "encode_seconds": 0.076557,
+      "decode_seconds": 0.074595,
+      "encode_trials_seconds": [
+        0.076557
+      ],
+      "decode_trials_seconds": [
+        0.074595
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 1440044,
+      "archive_bytes": 312518,
+      "saved_percent": 78.298,
+      "encode_seconds": 0.064891,
+      "decode_seconds": 0.04336,
+      "encode_trials_seconds": [
+        0.064891
+      ],
+      "decode_trials_seconds": [
+        0.04336
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 441044,
+      "archive_bytes": 227448,
+      "saved_percent": 48.43,
+      "encode_seconds": 0.041628,
+      "decode_seconds": 0.03537,
+      "encode_trials_seconds": [
+        0.041628
+      ],
+      "decode_trials_seconds": [
+        0.03537
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 894772,
+      "saved_percent": 57.731,
+      "encode_seconds": 0.071837,
+      "decode_seconds": 0.055147,
+      "encode_trials_seconds": [
+        0.071837
+      ],
+      "decode_trials_seconds": [
+        0.055147
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 649976,
+      "saved_percent": 69.295,
+      "encode_seconds": 0.061366,
+      "decode_seconds": 0.046778,
+      "encode_trials_seconds": [
+        0.061366
+      ],
+      "decode_trials_seconds": [
+        0.046778
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 820258,
+      "saved_percent": 61.251,
+      "encode_seconds": 0.06393,
+      "decode_seconds": 0.045507,
+      "encode_trials_seconds": [
+        0.06393
+      ],
+      "decode_trials_seconds": [
+        0.045507
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 899290,
+      "saved_percent": 57.517,
+      "encode_seconds": 0.068287,
+      "decode_seconds": 0.051334,
+      "encode_trials_seconds": [
+        0.068287
+      ],
+      "decode_trials_seconds": [
+        0.051334
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 441044,
+      "archive_bytes": 210460,
+      "saved_percent": 52.281,
+      "encode_seconds": 0.042551,
+      "decode_seconds": 0.117552,
+      "encode_trials_seconds": [
+        0.042551
+      ],
+      "decode_trials_seconds": [
+        0.117552
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "wavpack-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 593258,
+      "saved_percent": 71.974,
+      "encode_seconds": 0.057717,
+      "decode_seconds": 0.039059,
+      "encode_trials_seconds": [
+        0.057717
+      ],
+      "decode_trials_seconds": [
+        0.039059
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 952820,
+      "saved_percent": 54.989,
+      "encode_seconds": 0.070779,
+      "decode_seconds": 0.046166,
+      "encode_trials_seconds": [
+        0.070779
+      ],
+      "decode_trials_seconds": [
+        0.046166
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 441044,
+      "archive_bytes": 186526,
+      "saved_percent": 57.708,
+      "encode_seconds": 0.041472,
+      "decode_seconds": 0.037803,
+      "encode_trials_seconds": [
+        0.041472
+      ],
+      "decode_trials_seconds": [
+        0.037803
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 680488,
+      "saved_percent": 67.854,
+      "encode_seconds": 0.067178,
+      "decode_seconds": 0.049272,
+      "encode_trials_seconds": [
+        0.067178
+      ],
+      "decode_trials_seconds": [
+        0.049272
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 1440044,
+      "archive_bytes": 386922,
+      "saved_percent": 73.131,
+      "encode_seconds": 0.076565,
+      "decode_seconds": 0.046972,
+      "encode_trials_seconds": [
+        0.076565
+      ],
+      "decode_trials_seconds": [
+        0.046972
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 1440044,
+      "archive_bytes": 312506,
+      "saved_percent": 78.299,
+      "encode_seconds": 0.072327,
+      "decode_seconds": 0.048112,
+      "encode_trials_seconds": [
+        0.072327
+      ],
+      "decode_trials_seconds": [
+        0.048112
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 441044,
+      "archive_bytes": 219610,
+      "saved_percent": 50.207,
+      "encode_seconds": 0.046056,
+      "decode_seconds": 0.037206,
+      "encode_trials_seconds": [
+        0.046056
+      ],
+      "decode_trials_seconds": [
+        0.037206
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 887064,
+      "saved_percent": 58.095,
+      "encode_seconds": 0.081355,
+      "decode_seconds": 0.054067,
+      "encode_trials_seconds": [
+        0.081355
+      ],
+      "decode_trials_seconds": [
+        0.054067
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 643756,
+      "saved_percent": 69.589,
+      "encode_seconds": 0.068597,
+      "decode_seconds": 0.047854,
+      "encode_trials_seconds": [
+        0.068597
+      ],
+      "decode_trials_seconds": [
+        0.047854
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 813394,
+      "saved_percent": 61.575,
+      "encode_seconds": 0.070868,
+      "decode_seconds": 0.050992,
+      "encode_trials_seconds": [
+        0.070868
+      ],
+      "decode_trials_seconds": [
+        0.050992
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 885110,
+      "saved_percent": 58.187,
+      "encode_seconds": 0.07255,
+      "decode_seconds": 0.047892,
+      "encode_trials_seconds": [
+        0.07255
+      ],
+      "decode_trials_seconds": [
+        0.047892
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 441044,
+      "archive_bytes": 206114,
+      "saved_percent": 53.267,
+      "encode_seconds": 0.047892,
+      "decode_seconds": 0.042162,
+      "encode_trials_seconds": [
+        0.047892
+      ],
+      "decode_trials_seconds": [
+        0.042162
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "wavpack-very-high",
+      "source_bytes": 2116844,
+      "archive_bytes": 593616,
+      "saved_percent": 71.957,
+      "encode_seconds": 0.067537,
+      "decode_seconds": 0.050474,
+      "encode_trials_seconds": [
+        0.067537
+      ],
+      "decode_trials_seconds": [
+        0.050474
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "cello.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 2116844,
+      "archive_bytes": 947862,
+      "saved_percent": 55.223,
+      "encode_seconds": 1.297738,
+      "decode_seconds": 0.046368,
+      "encode_trials_seconds": [
+        1.297738
+      ],
+      "decode_trials_seconds": [
+        0.046368
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "engine.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 441044,
+      "archive_bytes": 184888,
+      "saved_percent": 58.079,
+      "encode_seconds": 0.416023,
+      "decode_seconds": 0.037233,
+      "encode_trials_seconds": [
+        0.416023
+      ],
+      "decode_trials_seconds": [
+        0.037233
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "english.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 2116844,
+      "archive_bytes": 671004,
+      "saved_percent": 68.302,
+      "encode_seconds": 1.237381,
+      "decode_seconds": 0.04707,
+      "encode_trials_seconds": [
+        1.237381
+      ],
+      "decode_trials_seconds": [
+        0.04707
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2003a.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 1440044,
+      "archive_bytes": 379714,
+      "saved_percent": 73.632,
+      "encode_seconds": 1.114494,
+      "decode_seconds": 0.047448,
+      "encode_trials_seconds": [
+        1.114494
+      ],
+      "decode_trials_seconds": [
+        0.047448
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "es2004a.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 1440044,
+      "archive_bytes": 297732,
+      "saved_percent": 79.325,
+      "encode_seconds": 0.911549,
+      "decode_seconds": 0.04136,
+      "encode_trials_seconds": [
+        0.911549
+      ],
+      "decode_trials_seconds": [
+        0.04136
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "fire.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 441044,
+      "archive_bytes": 217464,
+      "saved_percent": 50.693,
+      "encode_seconds": 0.468989,
+      "decode_seconds": 0.037131,
+      "encode_trials_seconds": [
+        0.468989
+      ],
+      "decode_trials_seconds": [
+        0.037131
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "french.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 2116844,
+      "archive_bytes": 848840,
+      "saved_percent": 59.901,
+      "encode_seconds": 1.281641,
+      "decode_seconds": 0.045973,
+      "encode_trials_seconds": [
+        1.281641
+      ],
+      "decode_trials_seconds": [
+        0.045973
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "german.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 2116844,
+      "archive_bytes": 635476,
+      "saved_percent": 69.98,
+      "encode_seconds": 1.227803,
+      "decode_seconds": 0.048513,
+      "encode_trials_seconds": [
+        1.227803
+      ],
+      "decode_trials_seconds": [
+        0.048513
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "harpsichord.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 2116844,
+      "archive_bytes": 803450,
+      "saved_percent": 62.045,
+      "encode_seconds": 0.915422,
+      "decode_seconds": 0.048661,
+      "encode_trials_seconds": [
+        0.915422
+      ],
+      "decode_trials_seconds": [
+        0.048661
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "quartet.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 2116844,
+      "archive_bytes": 877294,
+      "saved_percent": 58.557,
+      "encode_seconds": 1.02796,
+      "decode_seconds": 0.048842,
+      "encode_trials_seconds": [
+        1.02796
+      ],
+      "decode_trials_seconds": [
+        0.048842
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "rain.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 441044,
+      "archive_bytes": 188134,
+      "saved_percent": 57.343,
+      "encode_seconds": 0.499343,
+      "decode_seconds": 0.035813,
+      "encode_trials_seconds": [
+        0.499343
+      ],
+      "decode_trials_seconds": [
+        0.035813
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    },
+    {
+      "fixture": "trumpet.wav",
+      "codec": "wavpack-very-high-extra",
+      "source_bytes": 2116844,
+      "archive_bytes": 578452,
+      "saved_percent": 72.674,
+      "encode_seconds": 0.71448,
+      "decode_seconds": 0.044036,
+      "encode_trials_seconds": [
+        0.71448
+      ],
+      "decode_trials_seconds": [
+        0.044036
+      ],
+      "whole_file_sha256_match": true,
+      "pcm_sha256_match": true
+    }
+  ]
+}

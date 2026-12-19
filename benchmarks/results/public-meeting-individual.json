@@ -1,0 +1,1438 @@
+{
+  "previous": {
+    "fixtures": [
+      {
+        "fixture": "es2005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2005a.Mix-Headset.wav",
+        "source_sha256": "ac33e7b18ae72931e65dc279af4b129370ad62ca6ed64299b9e35f356e3f8ed8",
+        "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2006a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2006a.Mix-Headset.wav",
+        "source_sha256": "1b1a0b273f2f589abc8788b6f9a2ba5ae343c2aa71fc425f48c8b79ce1406eef",
+        "wav_sha256": "a2aa94399ee3601cfa960ee27905d2062bdac94a8a1371e2bbd47ea1bda5a972",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2011a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2011a.Mix-Headset.wav",
+        "source_sha256": "130bc4218891a5b4cdbedcd716c94cd062f6ea13b2c19b77fe9d82e4023e1c78",
+        "wav_sha256": "5eb31abd64e5f935587491b0beb38cf61a05e3103e59f9273b10d60a96aa6000",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2014a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2014a.Mix-Headset.wav",
+        "source_sha256": "9d29e308566b8c7be4c328f4a2998e371e5f506384f111042ec91b465f7f792c",
+        "wav_sha256": "2a775c0a66e65d4b114b6bc7bfda3137d3f037513e983228410f02cde939fe8c",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1001a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1001a.Mix-Headset.wav",
+        "source_sha256": "3630cc7415931e4dc91e3cd022cd7b6123057a055e8ac4114bdf010398ed89f0",
+        "wav_sha256": "03e792a74e5aeca985cbd2c3cfdde12914c5e19d02a0a12b9906229ae09e6ce5",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1003a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1003a.Mix-Headset.wav",
+        "source_sha256": "10d768ad3cf53d02aff96057fb80631c1047e79221ee8f3edb3614dfa23507b5",
+        "wav_sha256": "2e15b2cd77b2f6a1e4308819b75186e32bd6fb03fe257f8beb01fd4ce04f237b",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1005a.Mix-Headset.wav",
+        "source_sha256": "cfb67dda357aa1281f610a98ff99d2247c409a9f0bc5fcef2622175ec5c57e6c",
+        "wav_sha256": "b3e143f532cc888a5ecbc977b7d016be18c87c9b36eeaf5bb4158bd86f72b5d8",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1007a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1007a.Mix-Headset.wav",
+        "source_sha256": "df2cee040ad065649ce4285d1f3244579dd06ece2f0e16d0c8091d4698e39fc4",
+        "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3006a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3006a.Mix-Headset.wav",
+        "source_sha256": "d3a14878e387563dd7f6cc4d9fa26e70cd1073f2b7f90102a076878cb29bb6f3",
+        "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3008a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3008a.Mix-Headset.wav",
+        "source_sha256": "e5c190189edb01338abb570d7d618109a34c9eef7ac6295239d4692e75c3d7aa",
+        "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3010a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3010a.Mix-Headset.wav",
+        "source_sha256": "d3a7d934b73fa5b9cfcff54ce3909ba59b544ef43c248c931082aa62056c1625",
+        "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3012a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3012a.Mix-Headset.wav",
+        "source_sha256": "812d1b31e4cd160bbe6434fee2dde2de8bdc3a918cdc48ef3d34b3163c6e96cf",
+        "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      }
+    ],
+    "experiment": "meeting-pack-model",
+    "passes": [
+      "meeting-pack-model"
+    ],
+    "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+    "totals": {
+      "archive_bytes": 7798730,
+      "baseline_bytes": 7932149,
+      "sac_bytes": 7811390,
+      "augur_bytes": 7916418,
+      "prior_bytes": 7809021
+    },
+    "rows": [
+      {
+        "fixture": "es2005a.wav",
+        "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "46898598f25c56c91ccffee172099d84eeb487d2d4affc21cb60b36a054581fc",
+        "archive_bytes": 544502,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 142.069426,
+        "decode_seconds": 68.946868,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 557670,
+        "sac_bytes": 543392,
+        "augur_bytes": 556431,
+        "prior_bytes": 545598
+      },
+      {
+        "fixture": "es2006a.wav",
+        "wav_sha256": "a2aa94399ee3601cfa960ee27905d2062bdac94a8a1371e2bbd47ea1bda5a972",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "68b8aad9b4e3d175809990402dd09161658d874e131f583c68faa26c8c51d8cf",
+        "archive_bytes": 401764,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 140.887206,
+        "decode_seconds": 68.305967,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 410086,
+        "sac_bytes": 404136,
+        "augur_bytes": 411423,
+        "prior_bytes": 402429
+      },
+      {
+        "fixture": "es2011a.wav",
+        "wav_sha256": "5eb31abd64e5f935587491b0beb38cf61a05e3103e59f9273b10d60a96aa6000",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "309a594729c5566160cc0f16c1f1e81a8ebcd35285470cdb9e8f7e7a7589587e",
+        "archive_bytes": 539436,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 142.387418,
+        "decode_seconds": 69.064227,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 551173,
+        "sac_bytes": 544366,
+        "augur_bytes": 551866,
+        "prior_bytes": 540574
+      },
+      {
+        "fixture": "es2014a.wav",
+        "wav_sha256": "2a775c0a66e65d4b114b6bc7bfda3137d3f037513e983228410f02cde939fe8c",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "7c619bc84a4b4faeb3b21aea8858eb74e8f8d311be271d3eaebe502d7b56b042",
+        "archive_bytes": 507531,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 140.668406,
+        "decode_seconds": 68.222813,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 515393,
+        "sac_bytes": 509504,
+        "augur_bytes": 517250,
+        "prior_bytes": 508261
+      },
+      {
+        "fixture": "is1001a.wav",
+        "wav_sha256": "03e792a74e5aeca985cbd2c3cfdde12914c5e19d02a0a12b9906229ae09e6ce5",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "5b09e15df928cd531050bc6cb29ac077d787ef1f42beb713d36c5d8b6928392f",
+        "archive_bytes": 1004487,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 142.079225,
+        "decode_seconds": 69.105736,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 1021459,
+        "sac_bytes": 1008111,
+        "augur_bytes": 1016699,
+        "prior_bytes": 1005233
+      },
+      {
+        "fixture": "is1003a.wav",
+        "wav_sha256": "2e15b2cd77b2f6a1e4308819b75186e32bd6fb03fe257f8beb01fd4ce04f237b",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "a7f7e67798f5ec996572361bb73450281ba1ee1100cca3facca231f5ecd82efc",
+        "archive_bytes": 990810,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 142.450641,
+        "decode_seconds": 69.049561,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 1006270,
+        "sac_bytes": 992179,
+        "augur_bytes": 1001453,
+        "prior_bytes": 991568
+      },
+      {
+        "fixture": "is1005a.wav",
+        "wav_sha256": "b3e143f532cc888a5ecbc977b7d016be18c87c9b36eeaf5bb4158bd86f72b5d8",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "f69e6f0e280d925be50fb78a39305c573cb5db55625b5b24f8003ad9df9b6b5c",
+        "archive_bytes": 1034262,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 137.663727,
+        "decode_seconds": 69.048358,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 1049574,
+        "sac_bytes": 1036589,
+        "augur_bytes": 1045031,
+        "prior_bytes": 1035007
+      },
+      {
+        "fixture": "is1007a.wav",
+        "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "a82126887cc9d2739ae19f0cb1f014b393f0e83005ed9cf1741f717caa9591e6",
+        "archive_bytes": 983000,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 136.309907,
+        "decode_seconds": 68.446832,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 995976,
+        "sac_bytes": 982180,
+        "augur_bytes": 992353,
+        "prior_bytes": 983453
+      },
+      {
+        "fixture": "ts3006a.wav",
+        "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "8036d7fd6ea595e2d5b3fb4e4a36f2bf3c2a0f206f1682648a84f472cb6a56a5",
+        "archive_bytes": 441101,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 136.994783,
+        "decode_seconds": 68.479589,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 449962,
+        "sac_bytes": 440890,
+        "augur_bytes": 448794,
+        "prior_bytes": 442189
+      },
+      {
+        "fixture": "ts3008a.wav",
+        "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "188a4fe9e8de7daa002a477fbf7e42b61fd13323efe36c2694d00a0436069bd9",
+        "archive_bytes": 462094,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 137.327731,
+        "decode_seconds": 68.437655,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 468271,
+        "sac_bytes": 461208,
+        "augur_bytes": 468902,
+        "prior_bytes": 463181
+      },
+      {
+        "fixture": "ts3010a.wav",
+        "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "dd37b6b2ef59a780757d314c1129b5323ba8f2505ed06412e613541a70420502",
+        "archive_bytes": 412963,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 135.980317,
+        "decode_seconds": 68.001235,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 418111,
+        "sac_bytes": 412409,
+        "augur_bytes": 419099,
+        "prior_bytes": 413621
+      },
+      {
+        "fixture": "ts3012a.wav",
+        "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+        "experiment": "meeting-pack-model",
+        "executable_sha256": "940a7cd7635f269dad0427f3fad7a545a74bb7ed7458390c2638c85ff985701a",
+        "archive_sha256": "02ad75b716edc308a84f007811feea109721059f7c021acff47059fc3cbf6411",
+        "archive_bytes": 476780,
+        "whole_file_sha256_match": true,
+        "selected_profiles": {
+          "14/12": 1
+        },
+        "encode_seconds": 137.061922,
+        "decode_seconds": 68.55651,
+        "passes_run": [
+          "meeting-pack-model"
+        ],
+        "baseline_bytes": 488204,
+        "sac_bytes": 476426,
+        "augur_bytes": 487117,
+        "prior_bytes": 477907
+      }
+    ],
+    "prior_sha256": "59b7eb6cfe00a39a05fcb6f2aa59e71b8493878eed620291a31086ae552ef39a"
+  },
+  "final": {
+    "fixtures": [
+      {
+        "fixture": "es2005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2005a.Mix-Headset.wav",
+        "source_sha256": "ac33e7b18ae72931e65dc279af4b129370ad62ca6ed64299b9e35f356e3f8ed8",
+        "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2006a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2006a.Mix-Headset.wav",
+        "source_sha256": "1b1a0b273f2f589abc8788b6f9a2ba5ae343c2aa71fc425f48c8b79ce1406eef",
+        "wav_sha256": "a2aa94399ee3601cfa960ee27905d2062bdac94a8a1371e2bbd47ea1bda5a972",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2011a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2011a.Mix-Headset.wav",
+        "source_sha256": "130bc4218891a5b4cdbedcd716c94cd062f6ea13b2c19b77fe9d82e4023e1c78",
+        "wav_sha256": "5eb31abd64e5f935587491b0beb38cf61a05e3103e59f9273b10d60a96aa6000",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2014a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2014a.Mix-Headset.wav",
+        "source_sha256": "9d29e308566b8c7be4c328f4a2998e371e5f506384f111042ec91b465f7f792c",
+        "wav_sha256": "2a775c0a66e65d4b114b6bc7bfda3137d3f037513e983228410f02cde939fe8c",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1001a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1001a.Mix-Headset.wav",
+        "source_sha256": "3630cc7415931e4dc91e3cd022cd7b6123057a055e8ac4114bdf010398ed89f0",
+        "wav_sha256": "03e792a74e5aeca985cbd2c3cfdde12914c5e19d02a0a12b9906229ae09e6ce5",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1003a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1003a.Mix-Headset.wav",
+        "source_sha256": "10d768ad3cf53d02aff96057fb80631c1047e79221ee8f3edb3614dfa23507b5",
+        "wav_sha256": "2e15b2cd77b2f6a1e4308819b75186e32bd6fb03fe257f8beb01fd4ce04f237b",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1005a.Mix-Headset.wav",
+        "source_sha256": "cfb67dda357aa1281f610a98ff99d2247c409a9f0bc5fcef2622175ec5c57e6c",
+        "wav_sha256": "b3e143f532cc888a5ecbc977b7d016be18c87c9b36eeaf5bb4158bd86f72b5d8",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1007a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1007a.Mix-Headset.wav",
+        "source_sha256": "df2cee040ad065649ce4285d1f3244579dd06ece2f0e16d0c8091d4698e39fc4",
+        "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3006a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3006a.Mix-Headset.wav",
+        "source_sha256": "d3a14878e387563dd7f6cc4d9fa26e70cd1073f2b7f90102a076878cb29bb6f3",
+        "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3008a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3008a.Mix-Headset.wav",
+        "source_sha256": "e5c190189edb01338abb570d7d618109a34c9eef7ac6295239d4692e75c3d7aa",
+        "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3010a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3010a.Mix-Headset.wav",
+        "source_sha256": "d3a7d934b73fa5b9cfcff54ce3909ba59b544ef43c248c931082aa62056c1625",
+        "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3012a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3012a.Mix-Headset.wav",
+        "source_sha256": "812d1b31e4cd160bbe6434fee2dde2de8bdc3a918cdc48ef3d34b3163c6e96cf",
+        "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      }
+    ],
+    "rows": [
+      {
+        "fixture": "es2005a.wav",
+        "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+        "archive_bytes": 541306,
+        "archive_sha256": "a6fc66f3211dd46c25769fb44f6929a546b555605c7fe3c642fa2c95ce05da52",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 83.32807,
+        "prior_bytes": 544502,
+        "sac_bytes": 543392,
+        "baseline_bytes": 557670,
+        "augur_bytes": 556431,
+        "model": "es2005a-28-4-191.bin",
+        "alternatives": [
+          {
+            "fixture": "es2005a.wav",
+            "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+            "archive_bytes": 543871,
+            "archive_sha256": "bf804770ba09832592226e862e3268f8fc8398a1da5d67f31f95bbd4d50b84ba",
+            "sac_bytes": 543392,
+            "prior_bytes": 544502,
+            "base_sha256": "c3eec0a72089f675e8291a9f09d13f68c87f9afff72b3acd4cc217e80b92c15a",
+            "model_sha256": "182a9217cd7c75708b3362a59dbe4786497c662570f653acd2351cd31ad61ede",
+            "model_name": "es2005a-24.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 295.416192,
+            "decode_seconds": 103.932245
+          },
+          {
+            "fixture": "es2005a.wav",
+            "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+            "archive_bytes": 541306,
+            "archive_sha256": "a6fc66f3211dd46c25769fb44f6929a546b555605c7fe3c642fa2c95ce05da52",
+            "sac_bytes": 543392,
+            "prior_bytes": 544502,
+            "base_sha256": "c3eec0a72089f675e8291a9f09d13f68c87f9afff72b3acd4cc217e80b92c15a",
+            "model_sha256": "99b9ed4040d3963a6cd110c1285f1a9f706156351952c329948e827a2b52974f",
+            "model_name": "es2005a-28-4-191.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 304.777136,
+            "decode_seconds": 92.035044
+          }
+        ]
+      },
+      {
+        "fixture": "es2006a.wav",
+        "wav_sha256": "a2aa94399ee3601cfa960ee27905d2062bdac94a8a1371e2bbd47ea1bda5a972",
+        "archive_bytes": 401764,
+        "archive_sha256": "68b8aad9b4e3d175809990402dd09161658d874e131f583c68faa26c8c51d8cf",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 85.592871,
+        "prior_bytes": 401764,
+        "sac_bytes": 404136,
+        "baseline_bytes": 410086,
+        "augur_bytes": 411423,
+        "model": null,
+        "alternatives": []
+      },
+      {
+        "fixture": "es2011a.wav",
+        "wav_sha256": "5eb31abd64e5f935587491b0beb38cf61a05e3103e59f9273b10d60a96aa6000",
+        "archive_bytes": 539436,
+        "archive_sha256": "309a594729c5566160cc0f16c1f1e81a8ebcd35285470cdb9e8f7e7a7589587e",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 82.467072,
+        "prior_bytes": 539436,
+        "sac_bytes": 544366,
+        "baseline_bytes": 551173,
+        "augur_bytes": 551866,
+        "model": null,
+        "alternatives": []
+      },
+      {
+        "fixture": "es2014a.wav",
+        "wav_sha256": "2a775c0a66e65d4b114b6bc7bfda3137d3f037513e983228410f02cde939fe8c",
+        "archive_bytes": 507531,
+        "archive_sha256": "7c619bc84a4b4faeb3b21aea8858eb74e8f8d311be271d3eaebe502d7b56b042",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 85.900814,
+        "prior_bytes": 507531,
+        "sac_bytes": 509504,
+        "baseline_bytes": 515393,
+        "augur_bytes": 517250,
+        "model": null,
+        "alternatives": []
+      },
+      {
+        "fixture": "is1001a.wav",
+        "wav_sha256": "03e792a74e5aeca985cbd2c3cfdde12914c5e19d02a0a12b9906229ae09e6ce5",
+        "archive_bytes": 1004487,
+        "archive_sha256": "5b09e15df928cd531050bc6cb29ac077d787ef1f42beb713d36c5d8b6928392f",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 82.709105,
+        "prior_bytes": 1004487,
+        "sac_bytes": 1008111,
+        "baseline_bytes": 1021459,
+        "augur_bytes": 1016699,
+        "model": null,
+        "alternatives": []
+      },
+      {
+        "fixture": "is1003a.wav",
+        "wav_sha256": "2e15b2cd77b2f6a1e4308819b75186e32bd6fb03fe257f8beb01fd4ce04f237b",
+        "archive_bytes": 990810,
+        "archive_sha256": "a7f7e67798f5ec996572361bb73450281ba1ee1100cca3facca231f5ecd82efc",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 82.884296,
+        "prior_bytes": 990810,
+        "sac_bytes": 992179,
+        "baseline_bytes": 1006270,
+        "augur_bytes": 1001453,
+        "model": null,
+        "alternatives": []
+      },
+      {
+        "fixture": "is1005a.wav",
+        "wav_sha256": "b3e143f532cc888a5ecbc977b7d016be18c87c9b36eeaf5bb4158bd86f72b5d8",
+        "archive_bytes": 1034262,
+        "archive_sha256": "f69e6f0e280d925be50fb78a39305c573cb5db55625b5b24f8003ad9df9b6b5c",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 83.008713,
+        "prior_bytes": 1034262,
+        "sac_bytes": 1036589,
+        "baseline_bytes": 1049574,
+        "augur_bytes": 1045031,
+        "model": null,
+        "alternatives": []
+      },
+      {
+        "fixture": "is1007a.wav",
+        "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+        "archive_bytes": 980093,
+        "archive_sha256": "3f3e36e3e50c5521d20c8e42b7c6c7fb7c365c483a62b8fede34376a48fdb847",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 83.109743,
+        "prior_bytes": 983000,
+        "sac_bytes": 982180,
+        "baseline_bytes": 995976,
+        "augur_bytes": 992353,
+        "model": "is1007a-24-4-191.bin",
+        "alternatives": [
+          {
+            "fixture": "is1007a.wav",
+            "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+            "archive_bytes": 982434,
+            "archive_sha256": "c79065947227c286ea23acffec66b58650b7427a7f1537d22f0894f666a504d1",
+            "sac_bytes": 982180,
+            "prior_bytes": 983000,
+            "base_sha256": "1f33ce38c504805b3510676e43320dd907af472cf56ad27c868589f93c952026",
+            "model_sha256": "cb071b4dbb8debf4d3e44781d0dbcc91edf6783796205354fd20877e3fcd6511",
+            "model_name": "is1007a-16.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 296.358433,
+            "decode_seconds": 103.993267
+          },
+          {
+            "fixture": "is1007a.wav",
+            "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+            "archive_bytes": 980093,
+            "archive_sha256": "3f3e36e3e50c5521d20c8e42b7c6c7fb7c365c483a62b8fede34376a48fdb847",
+            "sac_bytes": 982180,
+            "prior_bytes": 983000,
+            "base_sha256": "1f33ce38c504805b3510676e43320dd907af472cf56ad27c868589f93c952026",
+            "model_sha256": "c07da542be81ca5bdf96dbfc94cab5ec7776fd3731601e14da186fe1a82ec51d",
+            "model_name": "is1007a-24-4-191.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 311.590335,
+            "decode_seconds": 89.228532
+          }
+        ]
+      },
+      {
+        "fixture": "ts3006a.wav",
+        "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+        "archive_bytes": 438507,
+        "archive_sha256": "f2676a6286c2180bf4cea5af1ad1d623ebdd42cad3820b74c607df4d90cee74e",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 82.953708,
+        "prior_bytes": 441101,
+        "sac_bytes": 440890,
+        "baseline_bytes": 449962,
+        "augur_bytes": 448794,
+        "model": "ts3006a-20-4-191.bin",
+        "alternatives": [
+          {
+            "fixture": "ts3006a.wav",
+            "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+            "archive_bytes": 440480,
+            "archive_sha256": "c1437859d4677b7459043cbf7dff313e000d65d61c6603ef70460b40cc8c6373",
+            "sac_bytes": 440890,
+            "prior_bytes": 441101,
+            "base_sha256": "ca6b9ba066376bc09692a7c9ad7676ea2e052af166df30596d0f3eac402cd023",
+            "model_sha256": "0c805746dea05c69b0b3058309bc4e883210a8f96c596cbf335d6fe9eae1dccc",
+            "model_name": "ts3006a-24.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 302.876224,
+            "decode_seconds": 101.331937
+          },
+          {
+            "fixture": "ts3006a.wav",
+            "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+            "archive_bytes": 438507,
+            "archive_sha256": "f2676a6286c2180bf4cea5af1ad1d623ebdd42cad3820b74c607df4d90cee74e",
+            "sac_bytes": 440890,
+            "prior_bytes": 441101,
+            "base_sha256": "ca6b9ba066376bc09692a7c9ad7676ea2e052af166df30596d0f3eac402cd023",
+            "model_sha256": "f55e240e4a7cb31ef900cc5c1f81ea8d2006e57e37ff91151b33e58e62d1551d",
+            "model_name": "ts3006a-20-4-191.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 309.237308,
+            "decode_seconds": 89.446192
+          }
+        ]
+      },
+      {
+        "fixture": "ts3008a.wav",
+        "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+        "archive_bytes": 459706,
+        "archive_sha256": "d8418e5f6756acc6b99e524463a7f3ee6b0cbfc09a32eb75f06f4a6001302fc5",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 83.264945,
+        "prior_bytes": 462094,
+        "sac_bytes": 461208,
+        "baseline_bytes": 468271,
+        "augur_bytes": 468902,
+        "model": "ts3008a-24-4-191.bin",
+        "alternatives": [
+          {
+            "fixture": "ts3008a.wav",
+            "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+            "archive_bytes": 461465,
+            "archive_sha256": "29e0376635727c3b4d1259fbbd4add61015cbf77f778762a7bce90af0e611788",
+            "sac_bytes": 461208,
+            "prior_bytes": 462094,
+            "base_sha256": "8bf1a5e11dc8e0c211ae74470b0f27853ad9df4a71f1b25b5bde246e7b251fb6",
+            "model_sha256": "829c2224b5d35e5c20ec8000f98b2f016982a0bf0c41ccb2757c432b5766908f",
+            "model_name": "ts3008a-24.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 303.558454,
+            "decode_seconds": 101.91025
+          },
+          {
+            "fixture": "ts3008a.wav",
+            "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+            "archive_bytes": 459706,
+            "archive_sha256": "d8418e5f6756acc6b99e524463a7f3ee6b0cbfc09a32eb75f06f4a6001302fc5",
+            "sac_bytes": 461208,
+            "prior_bytes": 462094,
+            "base_sha256": "8bf1a5e11dc8e0c211ae74470b0f27853ad9df4a71f1b25b5bde246e7b251fb6",
+            "model_sha256": "6c3a7f1940b865daed1eed9ec2ed4278058976bd86b1cfab5b5731a5893c4955",
+            "model_name": "ts3008a-24-4-191.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 309.426455,
+            "decode_seconds": 89.71877
+          }
+        ]
+      },
+      {
+        "fixture": "ts3010a.wav",
+        "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+        "archive_bytes": 410989,
+        "archive_sha256": "2090880343fb918e73a9dca1b909edb01694ae23ac521a6e982edc67c1a5061e",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 82.686701,
+        "prior_bytes": 412963,
+        "sac_bytes": 412409,
+        "baseline_bytes": 418111,
+        "augur_bytes": 419099,
+        "model": "ts3010a-20-3-191.bin",
+        "alternatives": [
+          {
+            "fixture": "ts3010a.wav",
+            "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+            "archive_bytes": 412353,
+            "archive_sha256": "2aa1597c465c0ccd8b084394de91c623615d23d4058d65f94ad39047f704ee64",
+            "sac_bytes": 412409,
+            "prior_bytes": 412963,
+            "base_sha256": "1a873496ada0bbc6d9bfd39a17f9b330023620d63384987bcbabf8bf068c3f95",
+            "model_sha256": "3ca157a728b22b440cc2d4af24341416fd8233cf9bcaa7cbf6d17f18876d4fe5",
+            "model_name": "ts3010a-16.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 304.334473,
+            "decode_seconds": 101.219184
+          },
+          {
+            "fixture": "ts3010a.wav",
+            "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+            "archive_bytes": 410989,
+            "archive_sha256": "2090880343fb918e73a9dca1b909edb01694ae23ac521a6e982edc67c1a5061e",
+            "sac_bytes": 412409,
+            "prior_bytes": 412963,
+            "base_sha256": "1a873496ada0bbc6d9bfd39a17f9b330023620d63384987bcbabf8bf068c3f95",
+            "model_sha256": "d359d30a54567623675a05d82347ac21bd8909812ed33f9f38e15df1bf1b9e2e",
+            "model_name": "ts3010a-20-3-191.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 311.149063,
+            "decode_seconds": 88.842689
+          }
+        ]
+      },
+      {
+        "fixture": "ts3012a.wav",
+        "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+        "archive_bytes": 473622,
+        "archive_sha256": "e4d8788b6ea89518bb3ed90d651418edd1082ee8a87ba43af6e3bc1f6dab3617",
+        "whole_file_sha256_match": true,
+        "decode_seconds": 82.770796,
+        "prior_bytes": 476780,
+        "sac_bytes": 476426,
+        "baseline_bytes": 488204,
+        "augur_bytes": 487117,
+        "model": "ts3012a-24-4-191.bin",
+        "alternatives": [
+          {
+            "fixture": "ts3012a.wav",
+            "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+            "archive_bytes": 476166,
+            "archive_sha256": "f296e3ea83ae251449b00dcb4f077e05033db05d16ad5ce4921a8498635281e0",
+            "sac_bytes": 476426,
+            "prior_bytes": 476780,
+            "base_sha256": "d57010cc4a890790d45323c3a7337ec5aeeb06758160a6b1bb89263649c1a1ca",
+            "model_sha256": "c03bc47aa21fbae771c63e63414164c7e984a595a45564b61f1d010096adc192",
+            "model_name": "ts3012a-24.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 294.06102,
+            "decode_seconds": 103.741338
+          },
+          {
+            "fixture": "ts3012a.wav",
+            "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+            "archive_bytes": 473622,
+            "archive_sha256": "e4d8788b6ea89518bb3ed90d651418edd1082ee8a87ba43af6e3bc1f6dab3617",
+            "sac_bytes": 476426,
+            "prior_bytes": 476780,
+            "base_sha256": "d57010cc4a890790d45323c3a7337ec5aeeb06758160a6b1bb89263649c1a1ca",
+            "model_sha256": "52cd730c6169b85127e091fbc3e8cf415e7a17313fa93a3f77d03d7b58a68932",
+            "model_name": "ts3012a-24-4-191.bin",
+            "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418",
+            "whole_file_sha256_match": true,
+            "encode_seconds": 306.427752,
+            "decode_seconds": 91.16001
+          }
+        ]
+      }
+    ],
+    "totals": {
+      "archive_bytes": 7782513,
+      "prior_bytes": 7798730,
+      "sac_bytes": 7811390,
+      "baseline_bytes": 7932149,
+      "augur_bytes": 7916418
+    },
+    "prior_sha256": "0e85fd4b0c43633205e7930d1b7db4379466330a366b6e2ee91dd3a3fea63d94",
+    "executable_sha256": "204e287e1a5542db3449a4e065c85b9fd106e88ac7b500f125407b9488ac4418"
+  },
+  "sac_rerun": {
+    "codec": "sac-high",
+    "fixtures": [
+      {
+        "fixture": "es2005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2005a.Mix-Headset.wav",
+        "source_sha256": "ac33e7b18ae72931e65dc279af4b129370ad62ca6ed64299b9e35f356e3f8ed8",
+        "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2006a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2006a.Mix-Headset.wav",
+        "source_sha256": "1b1a0b273f2f589abc8788b6f9a2ba5ae343c2aa71fc425f48c8b79ce1406eef",
+        "wav_sha256": "a2aa94399ee3601cfa960ee27905d2062bdac94a8a1371e2bbd47ea1bda5a972",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2011a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2011a.Mix-Headset.wav",
+        "source_sha256": "130bc4218891a5b4cdbedcd716c94cd062f6ea13b2c19b77fe9d82e4023e1c78",
+        "wav_sha256": "5eb31abd64e5f935587491b0beb38cf61a05e3103e59f9273b10d60a96aa6000",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "es2014a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2014a.Mix-Headset.wav",
+        "source_sha256": "9d29e308566b8c7be4c328f4a2998e371e5f506384f111042ec91b465f7f792c",
+        "wav_sha256": "2a775c0a66e65d4b114b6bc7bfda3137d3f037513e983228410f02cde939fe8c",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1001a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1001a.Mix-Headset.wav",
+        "source_sha256": "3630cc7415931e4dc91e3cd022cd7b6123057a055e8ac4114bdf010398ed89f0",
+        "wav_sha256": "03e792a74e5aeca985cbd2c3cfdde12914c5e19d02a0a12b9906229ae09e6ce5",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1003a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1003a.Mix-Headset.wav",
+        "source_sha256": "10d768ad3cf53d02aff96057fb80631c1047e79221ee8f3edb3614dfa23507b5",
+        "wav_sha256": "2e15b2cd77b2f6a1e4308819b75186e32bd6fb03fe257f8beb01fd4ce04f237b",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1005a.Mix-Headset.wav",
+        "source_sha256": "cfb67dda357aa1281f610a98ff99d2247c409a9f0bc5fcef2622175ec5c57e6c",
+        "wav_sha256": "b3e143f532cc888a5ecbc977b7d016be18c87c9b36eeaf5bb4158bd86f72b5d8",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "is1007a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1007a.Mix-Headset.wav",
+        "source_sha256": "df2cee040ad065649ce4285d1f3244579dd06ece2f0e16d0c8091d4698e39fc4",
+        "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3006a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3006a.Mix-Headset.wav",
+        "source_sha256": "d3a14878e387563dd7f6cc4d9fa26e70cd1073f2b7f90102a076878cb29bb6f3",
+        "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3008a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3008a.Mix-Headset.wav",
+        "source_sha256": "e5c190189edb01338abb570d7d618109a34c9eef7ac6295239d4692e75c3d7aa",
+        "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3010a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3010a.Mix-Headset.wav",
+        "source_sha256": "d3a7d934b73fa5b9cfcff54ce3909ba59b544ef43c248c931082aa62056c1625",
+        "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      {
+        "fixture": "ts3012a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3012a.Mix-Headset.wav",
+        "source_sha256": "812d1b31e4cd160bbe6434fee2dde2de8bdc3a918cdc48ef3d34b3163c6e96cf",
+        "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      }
+    ],
+    "executable_sha256": "d4f75c30740267c1437eeace01d3aea61fdeec24bf6304d1d8c35f024e744428",
+    "rows": [
+      {
+        "fixture": "es2005a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 543392,
+        "archive_sha256": "64083f0154ff01a07aeef3b4c74b911a75d9f4663b5fe3df80ed836f8b4ee1e9",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 57.85175,
+        "decode_seconds": 15.494637
+      },
+      {
+        "fixture": "es2006a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 404136,
+        "archive_sha256": "dbba007709e8f720480c8de15c70cbed5b0a498068fdea256fe8f27b733c9b29",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 67.755987,
+        "decode_seconds": 14.509383
+      },
+      {
+        "fixture": "es2011a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 544366,
+        "archive_sha256": "300371b8ed6eff9e5dc9c7e04e8c901ab34263ba1f242ba7825c2ddc0d82585f",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 67.015835,
+        "decode_seconds": 16.634374
+      },
+      {
+        "fixture": "es2014a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 509504,
+        "archive_sha256": "5746b95f2facbe6f5c72b1427744d6196520c096968c2a43bf0c38c0de766675",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 110.883864,
+        "decode_seconds": 25.029304
+      },
+      {
+        "fixture": "is1001a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 1008111,
+        "archive_sha256": "5ca81455f7b4e2945bbda054ce081dd09f334a04dc842f7182d67c7a6fc57e10",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 178.982219,
+        "decode_seconds": 15.089761
+      },
+      {
+        "fixture": "is1003a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 992179,
+        "archive_sha256": "674b0b6c7a709671d2240d3a63759f3328ef165fdc1cf28c6695e93b1a65831a",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 85.595866,
+        "decode_seconds": 17.837802
+      },
+      {
+        "fixture": "is1005a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 1036589,
+        "archive_sha256": "a418d7496843ecfcaa8768e8aa624c5ee675d3bc70d21f3ac0a098668615b2b3",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 49.327678,
+        "decode_seconds": 10.352812
+      },
+      {
+        "fixture": "is1007a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 982180,
+        "archive_sha256": "3bf6b884bf831cbaf84fbf6e5d9ec48d8346d55b64db81a4f428878874597cab",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 62.066573,
+        "decode_seconds": 17.341642
+      },
+      {
+        "fixture": "ts3006a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 440890,
+        "archive_sha256": "79f3ed6b929761b8d202e1d90aa840e5c9bd76427a4c8fe8c7a77ac04a036dbf",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 51.517926,
+        "decode_seconds": 13.580253
+      },
+      {
+        "fixture": "ts3008a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 461208,
+        "archive_sha256": "5bf3cbc438e9ccad9bbd782c786bf396a1f74003b37d6153b28352b88299bbd5",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 72.131858,
+        "decode_seconds": 16.888263
+      },
+      {
+        "fixture": "ts3010a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 412409,
+        "archive_sha256": "224b1e78de01752a32d784d43893f57ce1ee79ee85a81097d993a02141d51c51",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 48.612138,
+        "decode_seconds": 11.424947
+      },
+      {
+        "fixture": "ts3012a.wav",
+        "codec": "sac-high",
+        "archive_bytes": 476426,
+        "archive_sha256": "0f1b2728469fa36c13f4ecf3461e373024fb49e6f3730d0f0c717b92c8d7a1b9",
+        "source_bytes": 1920044,
+        "whole_file_sha256_match": true,
+        "encode_seconds": 34.997452,
+        "decode_seconds": 8.395775
+      }
+    ]
+  },
+  "model_screen": [
+    {
+      "fixture": {
+        "fixture": "es2005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2005a.Mix-Headset.wav",
+        "source_sha256": "ac33e7b18ae72931e65dc279af4b129370ad62ca6ed64299b9e35f356e3f8ed8",
+        "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "c3eec0a72089f675e8291a9f09d13f68c87f9afff72b3acd4cc217e80b92c15a",
+      "model_sha256": "9c56b85150c8953a90cdc6f9ee179f24608f970ea09f4a8a1ec7ad5f5bdec344",
+      "width": 24,
+      "components": 4,
+      "seed": 1203,
+      "epochs": 56,
+      "estimated_complete_bytes": 541415
+    },
+    {
+      "fixture": {
+        "fixture": "es2005a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/ES2005a.Mix-Headset.wav",
+        "source_sha256": "ac33e7b18ae72931e65dc279af4b129370ad62ca6ed64299b9e35f356e3f8ed8",
+        "wav_sha256": "afee8ae8a88979e9e6727226efcecaa7d9e3bb5fb17007a408767de3e6b36ef1",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "c3eec0a72089f675e8291a9f09d13f68c87f9afff72b3acd4cc217e80b92c15a",
+      "model_sha256": "99b9ed4040d3963a6cd110c1285f1a9f706156351952c329948e827a2b52974f",
+      "width": 28,
+      "components": 4,
+      "seed": 191,
+      "epochs": 56,
+      "estimated_complete_bytes": 541378
+    },
+    {
+      "fixture": {
+        "fixture": "is1007a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1007a.Mix-Headset.wav",
+        "source_sha256": "df2cee040ad065649ce4285d1f3244579dd06ece2f0e16d0c8091d4698e39fc4",
+        "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "1f33ce38c504805b3510676e43320dd907af472cf56ad27c868589f93c952026",
+      "model_sha256": "fb78a7465ee8d37b84fbfd51bab865525539bb5663b18c6dd86c9ed79821793c",
+      "width": 20,
+      "components": 3,
+      "seed": 1203,
+      "epochs": 48,
+      "estimated_complete_bytes": 980067
+    },
+    {
+      "fixture": {
+        "fixture": "is1007a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/IS1007a.Mix-Headset.wav",
+        "source_sha256": "df2cee040ad065649ce4285d1f3244579dd06ece2f0e16d0c8091d4698e39fc4",
+        "wav_sha256": "646dc4bc1930dca32ec3f3ab6f99923dc62ba463e10416b32a162d14d754a0b4",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "1f33ce38c504805b3510676e43320dd907af472cf56ad27c868589f93c952026",
+      "model_sha256": "c07da542be81ca5bdf96dbfc94cab5ec7776fd3731601e14da186fe1a82ec51d",
+      "width": 24,
+      "components": 4,
+      "seed": 191,
+      "epochs": 48,
+      "estimated_complete_bytes": 980149
+    },
+    {
+      "fixture": {
+        "fixture": "ts3006a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3006a.Mix-Headset.wav",
+        "source_sha256": "d3a14878e387563dd7f6cc4d9fa26e70cd1073f2b7f90102a076878cb29bb6f3",
+        "wav_sha256": "adb39a298587178dcfdfd8a967c8e4aaad4cc53800f40377c027fcb3a3fc9135",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "ca6b9ba066376bc09692a7c9ad7676ea2e052af166df30596d0f3eac402cd023",
+      "model_sha256": "f55e240e4a7cb31ef900cc5c1f81ea8d2006e57e37ff91151b33e58e62d1551d",
+      "width": 20,
+      "components": 4,
+      "seed": 191,
+      "epochs": 42,
+      "estimated_complete_bytes": 438571
+    },
+    {
+      "fixture": {
+        "fixture": "ts3008a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3008a.Mix-Headset.wav",
+        "source_sha256": "e5c190189edb01338abb570d7d618109a34c9eef7ac6295239d4692e75c3d7aa",
+        "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "8bf1a5e11dc8e0c211ae74470b0f27853ad9df4a71f1b25b5bde246e7b251fb6",
+      "model_sha256": "6c3a7f1940b865daed1eed9ec2ed4278058976bd86b1cfab5b5731a5893c4955",
+      "width": 24,
+      "components": 4,
+      "seed": 191,
+      "epochs": 53,
+      "estimated_complete_bytes": 459742
+    },
+    {
+      "fixture": {
+        "fixture": "ts3008a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3008a.Mix-Headset.wav",
+        "source_sha256": "e5c190189edb01338abb570d7d618109a34c9eef7ac6295239d4692e75c3d7aa",
+        "wav_sha256": "19f62c3718eb4ccbad9d264c0c941bbacb88a96ac7bfd58a372ba93afdd7a0f7",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "8bf1a5e11dc8e0c211ae74470b0f27853ad9df4a71f1b25b5bde246e7b251fb6",
+      "model_sha256": "24628ca36322ba1b6db0176cb0fe0ff33c5cabfa46d6e070c3422205176b520f",
+      "width": 28,
+      "components": 4,
+      "seed": 1203,
+      "epochs": 53,
+      "estimated_complete_bytes": 460165
+    },
+    {
+      "fixture": {
+        "fixture": "ts3010a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3010a.Mix-Headset.wav",
+        "source_sha256": "d3a7d934b73fa5b9cfcff54ce3909ba59b544ef43c248c931082aa62056c1625",
+        "wav_sha256": "6297f9574d560ccbc23133f9405736981911202c3e835830e5c97d4087f52fdd",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "1a873496ada0bbc6d9bfd39a17f9b330023620d63384987bcbabf8bf068c3f95",
+      "model_sha256": "d359d30a54567623675a05d82347ac21bd8909812ed33f9f38e15df1bf1b9e2e",
+      "width": 20,
+      "components": 3,
+      "seed": 191,
+      "epochs": 42,
+      "estimated_complete_bytes": 411039
+    },
+    {
+      "fixture": {
+        "fixture": "ts3012a.wav",
+        "category": "meetings",
+        "source": "https://groups.inf.ed.ac.uk/ami/AMICorpusMirror/amicorpus/HeadsetAudio/TS3012a.Mix-Headset.wav",
+        "source_sha256": "812d1b31e4cd160bbe6434fee2dde2de8bdc3a918cdc48ef3d34b3163c6e96cf",
+        "wav_sha256": "54f10b43321766bf70034a341e9db2ebe5424057ab99b95023ec2cd0aa1481bb",
+        "bytes": 1920044,
+        "offset_seconds": 120,
+        "duration_seconds": 60,
+        "channels": 1,
+        "sample_rate": 16000,
+        "bits_per_sample": 16
+      },
+      "base_sha256": "d57010cc4a890790d45323c3a7337ec5aeeb06758160a6b1bb89263649c1a1ca",
+      "model_sha256": "52cd730c6169b85127e091fbc3e8cf415e7a17313fa93a3f77d03d7b58a68932",
+      "width": 24,
+      "components": 4,
+      "seed": 191,
+      "epochs": 42,
+      "estimated_complete_bytes": 473700
+    }
+  ]
+}

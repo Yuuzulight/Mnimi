@@ -137,6 +137,483 @@ fn adaptive_mode_splits_when_smaller_and_keeps_version_one_restore() {
 }
 
 #[test]
+fn partitioned_rice_restores_and_rejects_invalid_settings() {
+    let mut state = 0x9eed_u32;
+    let samples: Vec<u8> = (0..4097)
+        .flat_map(|frame| {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            let noise = if (frame / 256) % 2 == 0 { 7 } else { 4095 };
+            let value = (frame * 3) as i16 + (state & noise) as i16;
+            [value, -value].into_iter().flat_map(i16::to_le_bytes)
+        })
+        .collect();
+    let input = wave(2, 2, &samples, true);
+    let mut packed = Vec::new();
+    mnimi::encode_with(
+        &mut Cursor::new(&input),
+        &mut packed,
+        mnimi::Compression::Partitioned,
+    )
+    .unwrap();
+    assert_eq!(packed[6], 2);
+    assert!(packed.len() < archive(&input, false).len());
+    assert!(restore(&input, &packed).partitioned_blocks > 0);
+    let first_raw_len = u32::from_le_bytes(packed[17..21].try_into().unwrap()) as usize;
+    let first_partition = 21 + first_raw_len;
+    assert_eq!(packed[first_partition], 3);
+    for (offset, value) in [
+        (6, 1),
+        (first_partition + 12, 7),
+        (first_partition + 13, 37),
+    ] {
+        let mut invalid = packed.clone();
+        invalid[offset] = value;
+        assert!(decode(&mut Cursor::new(invalid), &mut sink()).is_err());
+    }
+}
+
+#[test]
+fn integer_lpc_keeps_whole_wav_and_validates_coefficients() {
+    let (mut previous, mut older, mut state) = (0_i64, 0_i64, 0x532e_u32);
+    let samples: Vec<u8> = (0..8193)
+        .flat_map(|i| {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            let noise = if i < 3072 { 63 } else { 255 };
+            let impulse = if i % 47 == 0 { 100_000 } else { 0 };
+            let value = ((6800 * previous - 3600 * older) >> 12) + (state & noise) as i64 + impulse;
+            (older, previous) = (previous, value);
+            [
+                (value as i32).to_le_bytes(),
+                (-(value as i32)).to_le_bytes(),
+            ]
+            .into_iter()
+            .flatten()
+        })
+        .collect();
+    let input = wave(2, 4, &samples, true);
+    let mut packed = Vec::new();
+    mnimi::encode_with(
+        &mut Cursor::new(&input),
+        &mut packed,
+        mnimi::Compression::Linear,
+    )
+    .unwrap();
+    assert_eq!(packed[6], 3);
+    assert!(restore(&input, &packed).lpc_blocks > 0);
+
+    let mut partitioned = Vec::new();
+    mnimi::encode_with(
+        &mut Cursor::new(&input),
+        &mut partitioned,
+        mnimi::Compression::Partitioned,
+    )
+    .unwrap();
+    assert!(packed.len() < partitioned.len());
+
+    let raw_len = u32::from_le_bytes(packed[17..21].try_into().unwrap()) as usize;
+    let record = 21 + raw_len;
+    assert_eq!(packed[record], 4);
+    let coefficient_offset = record + 13 + (1usize << packed[record + 12]);
+    let mut old_version = packed.clone();
+    old_version[6] = 2;
+    assert!(decode(&mut Cursor::new(old_version), &mut sink()).is_err());
+    packed[coefficient_offset..coefficient_offset + 4].copy_from_slice(&[255, 127, 255, 127]);
+    assert_eq!(
+        decode(&mut Cursor::new(packed), &mut sink())
+            .unwrap_err()
+            .to_string(),
+        "invalid Rice-coded block"
+    );
+}
+
+#[test]
+fn pitch_prediction_restores_periodic_residuals_and_rejects_invalid_lags() {
+    let mut state = 0x72b9_u32;
+    let excitation: Vec<i64> = (0..240)
+        .map(|_| {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            i64::from(state & 1023) - 512
+        })
+        .collect();
+    let (mut previous, mut older) = (0_i64, 0_i64);
+    let samples: Vec<u8> = (0..8193)
+        .flat_map(|index| {
+            let value =
+                ((6800 * previous - 3600 * older) >> 12) + excitation[index % excitation.len()];
+            (older, previous) = (previous, value);
+            (value as i16).to_le_bytes()
+        })
+        .collect();
+    let input = wave(1, 2, &samples, false);
+    let compress = |mode| {
+        let mut encoded = Vec::new();
+        mnimi::encode_with(&mut Cursor::new(&input), &mut encoded, mode).unwrap();
+        encoded
+    };
+    let mut packed = compress(mnimi::Compression::Pitch);
+    assert_eq!(packed[6], 4);
+    assert!(restore(&input, &packed).pitch_blocks > 0);
+    assert!(packed.len() < compress(mnimi::Compression::Linear).len());
+
+    let raw_len = u32::from_le_bytes(packed[17..21].try_into().unwrap()) as usize;
+    let record = 21 + raw_len;
+    assert_eq!(packed[record], 5);
+    let pitch_offset =
+        record + 13 + (1usize << packed[record + 12]) + 2 * usize::from(packed[record + 11]);
+    let mut old_version = packed.clone();
+    old_version[6] = 3;
+    assert!(decode(&mut Cursor::new(old_version), &mut sink()).is_err());
+    packed[pitch_offset + 1..pitch_offset + 3].copy_from_slice(&u16::MAX.to_le_bytes());
+    assert_eq!(
+        decode(&mut Cursor::new(packed), &mut sink())
+            .unwrap_err()
+            .to_string(),
+        "invalid Rice-coded block"
+    );
+}
+
+#[test]
+fn recursive_rice_preserves_lpc_outliers_and_checks_parameters() {
+    let (mut previous, mut older, mut state) = (0_i64, 0_i64, 0xd7af_u32);
+    let samples: Vec<u8> = (0..8093)
+        .flat_map(|i| {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            let noise = i64::from(state & 7) - 4;
+            let impulse = if i % 71 == 0 { 1600 } else { 0 };
+            let value = ((6800 * previous - 3600 * older) >> 12) + noise + impulse;
+            (older, previous) = (previous, value);
+            (value as i16).to_le_bytes()
+        })
+        .collect();
+    let input = wave(1, 2, &samples, false);
+    let compress = |mode| {
+        let mut packed = Vec::new();
+        mnimi::encode_with(&mut Cursor::new(&input), &mut packed, mode).unwrap();
+        packed
+    };
+    let packed = compress(mnimi::Compression::Recursive);
+    assert_eq!(packed[6], 5);
+    assert!(restore(&input, &packed).recursive_blocks > 0);
+    assert!(packed.len() < compress(mnimi::Compression::Linear).len());
+
+    let raw_len = u32::from_le_bytes(packed[17..21].try_into().unwrap()) as usize;
+    let record = 21 + raw_len;
+    assert_eq!(packed[record], 6);
+    for (offset, replacement) in [(6, 4), (record + 13, 255)] {
+        let mut invalid = packed.clone();
+        invalid[offset] = replacement;
+        assert!(decode(&mut Cursor::new(invalid), &mut sink()).is_err());
+    }
+}
+
+#[test]
+fn adaptive_predictor_restores_and_validates_record_settings() {
+    use mnimi::{Compression, LpcBlock, LpcCoding};
+
+    let mut phase = 0.0f64;
+    let samples: Vec<u8> = (0..8_197)
+        .flat_map(|frame| {
+            phase += 0.05 + f64::from(frame % 1024) * 0.0006;
+            ((phase.sin() * 14_000.0) as i16).to_le_bytes()
+        })
+        .collect();
+    let input = wave(1, 2, &samples, true);
+    let mut packed = Vec::new();
+    mnimi::encode_with(
+        &mut Cursor::new(&input),
+        &mut packed,
+        Compression::CodedBlocks(LpcBlock::Grid(512), LpcCoding::Adaptive),
+    )
+    .unwrap();
+    assert_eq!(packed[6], 7);
+    assert!(restore(&input, &packed).adaptive_predictor_blocks > 0);
+
+    let mut record = 16;
+    while packed[record] != 8 {
+        let length_offset = record + if packed[record] == 1 { 1 } else { 5 };
+        let length =
+            u32::from_le_bytes(packed[length_offset..length_offset + 4].try_into().unwrap());
+        record = length_offset + 4 + length as usize;
+    }
+    let count = 1usize << packed[record + 12];
+    for (offset, replacement) in [
+        (6, 6),
+        (record + 11, 255),
+        (record + 12, 255),
+        (record + 13, 37),
+        (record + 13 + count, 65),
+    ] {
+        let mut bad = packed.clone();
+        bad[offset] = replacement;
+        assert!(decode(&mut Cursor::new(bad), &mut sink()).is_err());
+    }
+}
+
+#[test]
+fn ensemble_retains_the_smallest_record_candidate_and_restores() {
+    use mnimi::{Compression, LpcBlock, LpcCoding};
+
+    let mut phase = 0.0f64;
+    let samples: Vec<u8> = (0..321)
+        .flat_map(|frame| {
+            phase += 0.08 + f64::from(frame % 128) * 0.002;
+            ((phase.sin() * 14_000.0) as i16).to_le_bytes()
+        })
+        .collect();
+    let input = wave(1, 2, &samples, true);
+    let encode = |coding| {
+        let mut packed = Vec::new();
+        mnimi::encode_with(
+            &mut Cursor::new(&input),
+            &mut packed,
+            Compression::CodedBlocks(LpcBlock::WideMidpoint(32_768), coding),
+        )
+        .unwrap();
+        assert_eq!(packed[6], 10);
+        restore(&input, &packed);
+        packed.len()
+    };
+    let ensemble = encode(LpcCoding::Ensemble);
+    for coding in [
+        LpcCoding::AdaptiveExpanded,
+        LpcCoding::Causal,
+        LpcCoding::Packed,
+    ] {
+        assert!(ensemble <= encode(coding));
+    }
+}
+
+#[test]
+fn range_recoding_preserves_the_frozen_archive_and_wav() {
+    use mnimi::{Compression, LongTaps, LpcBlock, LpcCoding};
+
+    let mut phase = 0.0f64;
+    let samples: Vec<u8> = (0..913)
+        .flat_map(|frame| {
+            phase += 0.08 + f64::from(frame % 128) * 0.002;
+            ((phase.sin() * 14_000.0) as i16).to_le_bytes()
+        })
+        .collect();
+    let input = wave(1, 2, &samples, true);
+    let mut frozen = Vec::new();
+    mnimi::encode_with(
+        &mut Cursor::new(&input),
+        &mut frozen,
+        Compression::CodedBlocks(LpcBlock::WideMidpoint(32_768), LpcCoding::Ensemble),
+    )
+    .unwrap();
+    let mut recoded = Vec::new();
+    mnimi::recode_range(&mut Cursor::new(&frozen), &mut recoded).unwrap();
+    assert_eq!(recoded[6], 11);
+    assert!(recoded.len() <= frozen.len());
+    assert!(restore(&input, &recoded).range_blocks > 0);
+    for taps in [LongTaps::Taps256, LongTaps::Taps512] {
+        let mut longer = Vec::new();
+        mnimi::recode_long_range(&mut Cursor::new(&recoded), &mut longer, taps).unwrap();
+        assert_eq!(longer[6], 12);
+        assert!(longer.len() <= recoded.len());
+        restore(&input, &longer);
+    }
+    let last = frozen.len() - 1;
+    frozen[last] ^= 1;
+    assert!(mnimi::recode_range(&mut Cursor::new(&frozen), &mut sink()).is_err());
+    recoded[6] = 10;
+    assert!(decode(&mut Cursor::new(recoded), &mut sink()).is_err());
+}
+
+#[test]
+fn stereo_refinement_writes_a_versioned_record_and_preserves_metadata() {
+    use mnimi::{Compression, LpcBlock, LpcCoding, RangeExperiment};
+
+    let mut phase = 0.0f64;
+    let samples: Vec<u8> = (0..3_073)
+        .flat_map(|frame| {
+            phase += 0.08 + f64::from(frame % 128) * 0.002;
+            let left = (phase.sin() * 14_000.0) as i16;
+            [left, left + (frame % 3) as i16 - 1].map(i16::to_le_bytes)
+        })
+        .flatten()
+        .collect();
+    let input = wave(2, 2, &samples, true);
+    let mut archive = Vec::new();
+    mnimi::encode_with(
+        &mut Cursor::new(&input),
+        &mut archive,
+        Compression::CodedBlocks(LpcBlock::WideMidpoint(32_768), LpcCoding::Ensemble),
+    )
+    .unwrap();
+    let mut ranged = Vec::new();
+    mnimi::recode_range(&mut Cursor::new(archive), &mut ranged).unwrap();
+    let mut reblocked = Vec::new();
+    mnimi::reblock_range_four(&mut Cursor::new(ranged), &mut reblocked).unwrap();
+    let mut baseline = Vec::new();
+    mnimi::refine_range(
+        &mut Cursor::new(reblocked),
+        &mut baseline,
+        RangeExperiment::Lifting,
+    )
+    .unwrap();
+    let mut refined = Vec::new();
+    mnimi::refine_range(
+        &mut Cursor::new(&baseline),
+        &mut refined,
+        RangeExperiment::Channels,
+    )
+    .unwrap();
+    assert_eq!(refined[6], 17);
+    assert!(refined.len() < baseline.len());
+    restore(&input, &refined);
+    let mut regression = Vec::new();
+    mnimi::refine_range(
+        &mut Cursor::new(&refined),
+        &mut regression,
+        RangeExperiment::Regression,
+    )
+    .unwrap();
+    assert_eq!(regression[6], 18);
+    assert!(regression.len() <= refined.len());
+    restore(&input, &regression);
+    refined[6] = 16;
+    assert!(decode(&mut Cursor::new(refined), &mut sink()).is_err());
+}
+
+#[test]
+fn combined_adaptive_records_restore_and_validate_pitch_and_rice_settings() {
+    use mnimi::{Compression, LpcBlock, LpcCoding};
+
+    let mut state = 0x72b9_u32;
+    let excitation: Vec<i64> = (0..146)
+        .map(|_| {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            i64::from(state & 511) - 256
+        })
+        .collect();
+    let (mut previous, mut older) = (0_i64, 0_i64);
+    let samples: Vec<u8> = (0..8_193)
+        .flat_map(|frame| {
+            let impulse = if frame % 71 == 0 { 600 } else { 0 };
+            let value = ((6800 * previous - 3600 * older) >> 12)
+                + excitation[frame % excitation.len()]
+                + impulse;
+            (older, previous) = (previous, value);
+            (value as i16).to_le_bytes()
+        })
+        .collect();
+    let input = wave(1, 2, &samples, true);
+    let compress = |mode| {
+        let mut packed = Vec::new();
+        mnimi::encode_with(&mut Cursor::new(&input), &mut packed, mode).unwrap();
+        packed
+    };
+    let layout = LpcBlock::Dense(1024);
+    let packed = compress(Compression::CodedBlocks(layout, LpcCoding::Combined));
+    assert_eq!(packed[6], 6);
+    assert!(restore(&input, &packed).pitch_recursive_blocks > 0);
+    for coding in [LpcCoding::Pitch, LpcCoding::Recursive] {
+        let control = compress(Compression::CodedBlocks(layout, coding));
+        assert!(packed.len() <= control.len());
+        restore(&input, &control);
+    }
+
+    let mut record = 16;
+    while packed[record] != 7 {
+        let raw = packed[record] == 1;
+        let start = record + if raw { 1 } else { 5 };
+        let length = u32::from_le_bytes(packed[start..start + 4].try_into().unwrap()) as usize;
+        record = start + 4 + length;
+    }
+    let count = 1usize << packed[record + 12];
+    let parameter_offset = record + 13;
+    let pitch_offset = parameter_offset + count + 2 * usize::from(packed[record + 11]);
+    for (offset, replacement) in [(6, 5), (parameter_offset, 255), (pitch_offset, 0)] {
+        let mut invalid = packed.clone();
+        invalid[offset] = replacement;
+        assert!(decode(&mut Cursor::new(invalid), &mut sink()).is_err());
+    }
+    let mut invalid = packed;
+    for parameter in &mut invalid[parameter_offset..parameter_offset + count] {
+        *parameter &= 63;
+    }
+    assert!(decode(&mut Cursor::new(invalid), &mut sink()).is_err());
+}
+
+#[test]
+fn lpc_layouts_keep_version_three_and_restore_pcm_with_partial_tail() {
+    use mnimi::{Compression, LpcBlock};
+
+    let mut state = 0x4d6b_u32;
+    let samples: Vec<u8> = (0..4_713)
+        .flat_map(|frame| {
+            state ^= state << 13;
+            state ^= state >> 17;
+            state ^= state << 5;
+            let value = if (2048..4096).contains(&frame) {
+                state as i16
+            } else {
+                (frame % 32) as i16
+            };
+            [value.to_le_bytes(), value.wrapping_neg().to_le_bytes()]
+                .into_iter()
+                .flatten()
+        })
+        .collect();
+    let input = wave(2, 2, &samples, true);
+    let compress = |mode| {
+        let mut packed = Vec::new();
+        mnimi::encode_with(&mut Cursor::new(&input), &mut packed, mode).unwrap();
+        packed
+    };
+    let baseline = compress(Compression::Linear);
+    assert_eq!(
+        baseline,
+        compress(Compression::LinearBlocks(LpcBlock::Fixed(4096)))
+    );
+    for layout in [
+        LpcBlock::Midpoint,
+        LpcBlock::Dyadic(256),
+        LpcBlock::Dyadic(512),
+        LpcBlock::Dyadic(1024),
+        LpcBlock::Grid(256),
+        LpcBlock::Grid(512),
+        LpcBlock::Grid(1024),
+        LpcBlock::Dense(256),
+        LpcBlock::Dense(512),
+        LpcBlock::Dense(1024),
+        LpcBlock::Signal(2),
+        LpcBlock::Signal(4),
+    ] {
+        let packed = compress(Compression::LinearBlocks(layout));
+        assert_eq!(packed[6], 3);
+        assert!(packed.len() < baseline.len(), "{layout:?}");
+        restore(&input, &packed);
+    }
+    for frames in [128, 8192, 16_384] {
+        let packed = compress(Compression::LinearBlocks(LpcBlock::Fixed(frames)));
+        restore(&input, &packed);
+    }
+    let mut invalid = Vec::new();
+    assert!(
+        mnimi::encode_with(
+            &mut Cursor::new(input),
+            &mut invalid,
+            Compression::LinearBlocks(LpcBlock::Fixed(0))
+        )
+        .is_err()
+    );
+    assert!(invalid.is_empty());
+}
+
+#[test]
 fn zero_length_data_and_verbatim_files() {
     let wav = wave(1, 2, &[], false);
     restore(&wav, &archive(&wav, false));
@@ -189,7 +666,7 @@ fn catches_truncation_and_invalid_headers_payloads_and_digests() {
         assert!(decode(&mut Cursor::new(&valid[..end]), &mut sink()).is_err());
     }
     for (offset, replacement) in [
-        (6, 99),
+        (6, u8::MAX), // Unsupported archive version.
         (16, 0xff),
         (20, 0xff),
         (22, b'X'),

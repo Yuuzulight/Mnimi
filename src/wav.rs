@@ -4,6 +4,7 @@ use std::io::{self, Read, Seek, SeekFrom};
 pub(crate) struct Pcm {
     pub(crate) channels: u8,
     pub(crate) width: u8,
+    pub(crate) sample_rate: u32,
 }
 
 impl Pcm {
@@ -107,5 +108,6 @@ fn read_fmt(input: &mut impl Read, len: u64) -> io::Result<Pcm> {
     Ok(Pcm {
         channels: channels as u8,
         width: (bits / 8) as u8,
+        sample_rate: u32::from_le_bytes(fmt[4..8].try_into().unwrap()),
     })
 }

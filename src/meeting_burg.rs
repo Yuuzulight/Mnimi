@@ -105,6 +105,7 @@ impl Window {
     }
 }
 pub(super) struct Bank {
+    pub(super) compensated: bool,
     windows: Vec<Window>,
     rows: [Vec<(usize, f64)>; 2],
 }
@@ -134,7 +135,14 @@ impl Bank {
             .filter(|&(_, n)| n > 0)
             .map(|(i, n)| Window::new(i, n))
             .collect();
-        Some((Self { windows, rows }, data))
+        Some((
+            Self {
+                windows,
+                rows,
+                compensated: false,
+            },
+            data,
+        ))
     }
     pub(super) fn predict(&mut self, p: f64, s: f64) -> [f64; 2] {
         let mut z = [0.; 128];
@@ -144,7 +152,15 @@ impl Bank {
         std::array::from_fn(|k| {
             self.rows[k]
                 .iter()
-                .map(|&(j, w)| w * f64::from((z[j] as f32).clamp(-16., 16.).asinh()))
+                .map(|&(j, w)| {
+                    let x = (z[j] as f32).clamp(-16., 16.);
+                    let feature = if self.compensated {
+                        compensated_asinh(x)
+                    } else {
+                        x.asinh()
+                    };
+                    w * f64::from(feature)
+                })
                 .sum()
         })
     }
@@ -153,4 +169,22 @@ impl Bank {
             window.observe(x);
         }
     }
+}
+
+// Legacy Windows streams round the asinh identity in binary32, including
+// a correction for the low bits lost in 1 + increment. Keep the additions
+// in this order. One ulp can change the integer interval of a later symbol.
+fn compensated_asinh(x: f32) -> f32 {
+    let square = x * x;
+    let increment = x.abs() + square / (1.0 + (1.0 + square).sqrt());
+    let sum = 1.0 + increment;
+    let correction = (increment - (sum - 1.0)) / sum;
+    ((f64::from(sum).ln() as f32) + correction).copysign(x)
+}
+
+#[test]
+fn legacy_burg_rounding_at_sample_119() {
+    let input = f32::from_bits(0xbe09_e447);
+    assert_eq!(compensated_asinh(input).to_bits(), 0xbe09_7a73);
+    assert_eq!(compensated_asinh(-input).to_bits(), 0x3e09_7a73);
 }

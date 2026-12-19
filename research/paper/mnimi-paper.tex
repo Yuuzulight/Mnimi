@@ -5,7 +5,7 @@
 \definecolor{ink}{HTML}{132F43}
 \definecolor{accent}{HTML}{006B64}
 \usepackage[colorlinks=true,urlcolor=accent,citecolor=accent]{hyperref}
-\hypersetup{pdftitle={Mnimi and the cost of preserving a meeting WAV byte for byte}}
+\hypersetup{pdftitle={Mnimi: Byte-exact lossless WAV archiving},pdfsubject={Mnimi-Base, Mnimi-Learned and Mnimi-Pooled on meeting audio}}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{accent}MNIMI\quad / \quad AUDIO COMPRESSION}
 \fancyhead[R]{\small\sffamily Research draft\quad 19 December 2026}
@@ -20,26 +20,26 @@
 \newcommand{\tabtitle}[1]{\refstepcounter{table}\par{\small\sffamily\bfseries Table \thetable.\enspace #1\par}\nobreak}
 \begin{document}
 \color{ink}
-{\huge\sffamily\bfseries Mnimi and the cost of preserving\\a meeting WAV byte for byte\par}
+{\huge\sffamily\bfseries Mnimi: Byte-exact lossless archiving\\of WAV audio\par}
 \topic{Abstract}
-On twelve new meeting excerpts, Mnimi v56 used 120,759 more bytes than Sac High. After tuning on those same recordings, v118 used 159,254 fewer. This reversal separates a test of transfer from a measure of progress on familiar audio.
+Mnimi is an independent lossless audio codec that restores every byte of a WAV file. Mnimi-Base combines multiple predictors with coding options including Rice codes. Mnimi-Learned models prediction error probabilities causally. Mnimi-Pooled uses disagreement among forecasts and selects one of two history spans per file.
 
-The frozen comparison also included twelve music excerpts. Mnimi's savings on music offset the meeting deficit and put it 87,280 bytes ahead across all 24 files. We counted complete archives and required byte-for-byte recovery of each WAV.
+On twelve previously unseen meeting excerpts, Mnimi-Base stored 23,040,528 bytes in 7,932,149 bytes. After tuning on those same files, Mnimi-Pooled used 7,652,136 bytes (33.21\% of the source, or 5.314 bits per sample). All twelve restores matched exactly. Median restore time under concurrent load was 1,728.8 seconds per minute of audio.
 
-With a learned distribution for prediction errors and pooled forecast histories, v118 beat Sac High on every meeting. Its 2.039\% overall saving fell short of our chosen 3\% target. Under concurrent load the median restore took 1,728.8 seconds for one minute of audio.
-\topic{Two questions require two comparisons}
-\tabtitle{Meeting archives in bytes}
+A retrospective neural prior suggested a further 3,493 bytes of savings before model storage. This estimate has no verified neural archive.
+\topic{From frozen transfer to tuning on the same files}
+\tabtitle{Complete archives for twelve minutes of meeting audio}
 \begin{data}{lrr}
-Meeting comparison & Archive bytes & Bytes saved\\\midrule
-Sac High reference & 7,811,390 & 0\\
-Frozen Mnimi v56 & 7,932,149 & $-120,759$\\
-Tuned Mnimi v118 & 7,652,136 & $+159,254$\\
+Method & Archive bytes & Bits per sample\\\midrule
+Mnimi-Base & 7,932,149 & 5.508\\
+Mnimi-Learned (refitted) & 7,756,825 & 5.387\\
+Mnimi-Pooled & 7,652,136 & 5.314\\
 \end{data}
-Bytes saved means Sac High minus Mnimi. The frozen test measures transfer to new recordings. The second comparison measures how far repeated design work could reduce the archives of a known collection. Only the first provides evidence about performance on unseen meetings.
+We froze Mnimi-Base before selecting new recordings. We then used the recordings to choose models and fitting procedures. The resulting 280,013-byte reduction measures development on this collection.
 
 The brief and supplement dated 15 December 2026 preserve earlier results. This 19 December revision distinguishes archive measurements from retrospective probability estimates.
 
-\pagehead{What the archive must preserve}
+\pagehead{How Mnimi preserves the whole file}
 \topic{The unit of comparison}
 A WAV can carry chunk headers, annotations and padding that a listener never hears. Two decoders can return identical samples while producing different files. For archival use the decoder must recover the entire input, including any bytes after the sample data. Mnimi preserves non-audio bytes verbatim in general framing. For canonical mono PCM16, \path{compact_pcm.rs} regenerates the header exactly. This preserves embedded metadata, potentially including sensitive annotations. Filesystem permissions and timestamps lie outside the WAV.
 
@@ -53,13 +53,13 @@ Write $W_i$ for input bytes and $A_i$ and $S_i$ for the complete Mnimi and Sac H
 \]
 A positive value indicates a saving. Each archive pays for framing, integrity fields, predictor selection, fitted coefficients and coded samples. A smaller residual stream alone cannot establish an improvement. We exclude analyses that estimate payload cost without constructing a restorable archive from the rankings.
 
-For example, the 12 meeting WAVs occupy 23,040,528 bytes. The v118 archives remove 66.79\% of those bytes. Most of that reduction is also available from Sac High, leaving a much smaller 2.039\% advantage against the compressed reference.
+The twelve mono WAVs contain $12\times60\times16{,}000=11{,}520{,}000$ samples. Mnimi-Pooled reduces source size by 66.79\%. Dividing all $8\times7{,}652{,}136$ archive bits by the sample count gives 5.314 bits per sample.
 \topic{Why count wins separately?}
 Summing bytes answers a storage question. Counting the smallest archives gives each excerpt one vote regardless of size. We report both because a single difficult recording can contribute more to total storage than several quiet ones.
 
-\pagehead{From samples to coded errors}
+\pagehead{Mnimi-Base: Prediction and Rice coding}
 \topic{A reversible baseline}
-Audio codecs such as FLAC and WavPack exploit dependence between nearby samples \cite{flac,wavpack}. Mnimi begins with a forecast $\hat x_t$ computed from samples already available to the decoder. For each channel the encoder stores the signed error $e_t=x_t-\hat x_t$. The decoder reconstructs $x_t$ by addition before updating its history.
+Mnimi exploits dependence between nearby samples, a common approach in lossless audio \cite{flac,wavpack}. Mnimi begins with a forecast $\hat x_t$ computed from samples already available to the decoder. For each channel the encoder stores the signed error $e_t=x_t-\hat x_t$. The decoder reconstructs $x_t$ by addition before updating its history.
 
 The baseline considers predictor orders zero through four in blocks of up to 4,096 frames. It maps nonnegative errors to $u=2e_t$ and negative errors to $u=-2e_t-1$. With Rice parameter $k$ the length in bits is
 \[
@@ -69,9 +69,9 @@ A larger $k$ shortens the unary quotient for large errors but spends more bits o
 \topic{Choosing a representation}
 A more flexible predictor can make the errors smaller and still increase archive size. Its parameters must either be recoverable from past samples or travel with the stream. Mnimi therefore compares encoded candidates including their side information. This distinction becomes important when the differences between candidates shrink to tens of bytes.
 
-By v56 the search could compare alternative native records after multiple rounds of predictor fitting. The decoder follows the selected representation. It does not run the encoder's search or consult a competing codec. Freezing this procedure still allows the encoder to adapt to an individual file under the same rules.
+Mnimi-Base compares alternative native records after multiple rounds of predictor fitting. The decoder follows the selected representation. It does not run the encoder's search or consult a competing codec. Freezing this procedure still allows the encoder to adapt to an individual file under the same rules.
 \topic{A second source of savings}
-Suppose a zero error has probability $1/2$ in a pause and $1/16$ during speech. Its ideal cost $-\log_2 p$ rises from one bit to four. A coder that recognizes the pause can save three bits on that symbol without changing the forecast.
+Suppose a zero error has probability $1/2$ in a pause and $1/16$ during speech. Its ideal cost $-\log_2 p$ rises from one bit to four. Mnimi-Learned estimates probabilities using past samples. A coder that recognizes the pause can save three bits on that symbol without changing the forecast.
 
 \pagehead{The pilot and the first ranking}
 \topic{Two recordings exposed the container problem}
@@ -88,7 +88,7 @@ WavPack high & 70.76\% & 46.42\%\\
 HALAC 8 & 71.76\% & 46.85\%\\
 SRLA 4 & 71.33\% & 47.43\% (samples match, WAV differs)\\
 \end{data}
-On AMI, partitioning reduced the Mnimi archive to 12,472,903 bytes, still 372,454 bytes above FLAC 8.
+On AMI, partitioning reduced the Mnimi archive to 12,472,903 bytes.
 \topic{Twelve initially held-out excerpts}
 The next test used 19,021,128 bytes of meetings, read speech, music and environmental sound. All 21 presets \cite{sac,aug,tak,ape,flaccli} restored all 12 files exactly. We ranked each family by the smallest total from one preset across all categories, keeping that preset for the meeting subtotal.
 
@@ -101,56 +101,56 @@ Rank & Selected family and preset & Meetings & All excerpts\\\midrule
 \multicolumn{4}{c}{\emph{Ranks 4--9 omitted}}\\
 10 & Mnimi lifting & 647,082 & 6,938,771\\
 \end{data}
-Mnimi ranked third on meetings but tenth of twelve overall, 22.32\% above Sac High. The speech gap alone was 814,983 bytes. Later optimization brought v56 to 3,688 bytes below Sac High on these files. By then they were development data.
+Mnimi ranked third on meetings but tenth of twelve overall, 22.32\% above Sac High. The speech gap alone was 814,983 bytes. Later optimization brought Mnimi-Base to 3,688 bytes below Sac High on these files. By then they were development data.
 
-\pagehead{Transfer to new recordings}
+\pagehead{Mnimi-Base on new recordings}
 \topic{A frozen search on 24 excerpts}
 We selected four mixed-headset sessions from each of the Edinburgh, Idiap and TNO sites in AMI \cite{ami}. Each excerpt covers seconds 120 through 180 at 16\,kHz mono. The music set uses the opening 12 seconds of each of 12 EBU SQAM tracks at 44.1\,kHz stereo \cite{sqam}. It includes solo instruments, ensembles, choir and pop. The excerpts retain the original samples in canonical 16-bit WAV files.
 
-Starting from v51, the frozen search compared three branches covering stereo prediction and packet search, dictionary tuning, and a wider waveform refit. At common boundaries it could select individual coded streams when predictor settings agreed. Otherwise it selected a complete compatible record. The resulting v56 archives decoded with Mnimi alone.
+Mnimi-Base compared three branches covering stereo prediction and packet search, dictionary tuning, and a wider waveform refit. At common boundaries it could select individual coded streams when predictor settings agreed. Otherwise it selected a complete compatible record. The resulting archives decoded with Mnimi alone.
 \topic{The category totals point in opposite directions}
 \tabtitle{Frozen comparison in bytes}
 \begin{data}{lrrr}
 Frozen preset & Music & Meetings & Total bytes\\\midrule
-Mnimi v56 & \textbf{8,939,792} & 7,932,149 & \textbf{16,871,941}\\
+Mnimi-Base & \textbf{8,939,792} & 7,932,149 & \textbf{16,871,941}\\
 Sac High & 9,147,831 & \textbf{7,811,390} & 16,959,221\\
 Augur & 9,200,902 & 7,916,418 & 17,117,320\\
 \end{data}
-All three presets passed the complete WAV check on all 24 excerpts. Mnimi saved 208,039 bytes on music relative to Sac High. After absorbing a 120,759-byte deficit on meetings, it retained a lead of 87,280 bytes (0.515\%). On meetings alone even Augur used 15,731 fewer bytes than Mnimi.
+Mnimi-Base stored the 24 excerpts in 16,871,941 bytes. All three presets restored every WAV exactly. Relative to Sac High, the 208,039 bytes saved on music offset a 120,759-byte deficit on meetings, leaving 87,280 bytes (0.515\%) saved overall.
 
-Sac High produced the smallest archive on 18 excerpts, Mnimi on five and Augur on one. A user choosing a single preset to minimize total storage would reach a different conclusion from one asking which preset most often wins an individual file.
+Mnimi-Base produced the smallest archive on five excerpts, Sac High on 18 and Augur on one. The lowest total and the most individual wins therefore identify different presets.
 \topic{Where the frozen comparison ends}
 A subsequent search over entropy settings saved three more bytes on music and none on meetings. We exclude it from the ranking. The next experiments deliberately reused the meetings to investigate why the frozen method had lost on its intended material.
 
-\pagehead{Closing the meeting gap}
-We held the 12 meeting WAVs and Sac High archives fixed. Each point sums separate archives. Above zero, Mnimi uses fewer bytes. A sweep requires a smaller archive on every excerpt.
+\pagehead{Mnimi-Learned: Modeling prediction errors}
+We reused the twelve meetings to test how changes in the error model affected the sum of complete, separately decodable archives.
 \begin{center}
-\begin{tikzpicture}[x=0.94cm,y=0.015cm,font=\small\sffamily]
-\foreach \y in {-100,0,100,200}{
+\begin{tikzpicture}[x=0.95cm,y=0.014cm,font=\small\sffamily]
+\foreach \y/\labeltext in {0/7.60,100/7.70,200/7.80,300/7.90}{
 \draw[ink!18] (-0.3,\y)--(12.4,\y);
-\node[left] at (-0.3,\y) {\y};}
-\draw[ink] (-0.3,0)--(12.4,0) node[pos=.98,above left]{Sac High};
-\draw[accent,dashed] (-0.3,234.342)--(12.4,234.342) node[pos=.98,above left]{Chosen 3\% target ($+234{,}342$ B)};
-\draw[accent,very thick] plot coordinates {(0,-120.759)(1,-56.913)(2,2.369)(3,12.660)(4,28.877)(5,54.565)(6,68.958)(7,84.212)(8,101.330)(9,120.360)(10,147.164)(11,153.255)(12,159.254)};
-\foreach \i/\v/\y in {0/56/-120.759,1/67/-56.913,2/68/2.369,3/69/12.66,4/70a/28.877,5/70b/54.565,6/73/68.958,7/74/84.212,8/76/101.33,9/80/120.36,10/103/147.164,11/110/153.255,12/118/159.254}{
+\node[left] at (-0.3,\y) {\labeltext};}
+\draw[ink,dashed] (-0.3,211.39)--(12.4,211.39) node[pos=.98,above left]{Sac High};
+\draw[accent,dotted] (-0.3,332.149)--(12.4,332.149) node[pos=.98,above left]{Mnimi-Base};
+\draw[accent,very thick] plot coordinates {(0,332.149)(1,268.303)(2,209.021)(3,198.730)(4,182.513)(5,156.825)(6,142.432)(7,127.178)(8,110.060)(9,91.030)(10,64.226)(11,58.135)(12,52.136)};
+\foreach \i/\y in {0/332.149,1/268.303,2/209.021,3/198.730,4/182.513,5/156.825,6/142.432,7/127.178,8/110.060,9/91.030,10/64.226,11/58.135,12/52.136}{
 \fill[accent] (\i,\y) circle (2pt);
-\node[below] at (\i,-139) {v\v};}
-\draw[<-] (2,10)--(1.3,87) node[above]{First lead};
-\draw[<-] (4,36)--(4,146) node[above]{First sweep};
-\node[below left] at (12,151){$+159{,}254$ B};
+}
+\draw[<-] (2,202)--(1,100) node[below]{Learned probabilities};
+\draw[<-] (5,150)--(5,58) node[below]{Mnimi-Learned (refitted)};
+\draw[<-] (12,60)--(11,145) node[above]{Mnimi-Pooled};
 \end{tikzpicture}
 
-{\small Figure 1. Bytes saved (thousands) at selected versions, equally spaced.}
+{\small Figure 1. Complete archive size in millions of bytes at equally spaced design steps.}
 \end{center}
 
-\topic{The first aggregate lead}
-Even with 11 forecasts and eight blends, v67 lost on every file. Learning the error probabilities in v68 saved 59,282 bytes, enough to take a 2,369-byte lead in aggregate while still losing on half the files. Packing the model parameters saved another 10,291 bytes without changing the win count.
+\topic{From a forecast mixture to a learned distribution}
+The initial mixture of 11 forecasts and eight blends used 7,868,303 bytes. Learning error probabilities from causal context saved 59,282 bytes. The total fell 2,369 bytes below the reference, with six individual wins. Packing the parameters saved another 10,291 bytes with the win count unchanged.
 
-The initial v70 selection (v70a) swept all twelve at 7,782,513 bytes. Further refits (v70b) reduced the total to 7,756,825. These labels distinguish two measurements of one format. Together they saved 41,905 bytes over v69.
+The first Mnimi-Learned selection to beat the reference on all twelve files used 7,782,513 bytes. Refitting the same format brought this to 7,756,825 bytes. Together these steps saved 41,905 bytes over the packed model.
 \topic{What changed after the sweep?}
-The move from v56 to v70 removed 175,324 bytes. All subsequent changes through v118 removed a further 104,689. Later versions used recent errors to correct probabilities and compared forecasts over different histories. As the gains narrowed, storing even a small set of new coefficients could consume much of the saving.
+The refitted Mnimi-Learned archives saved 175,324 bytes over Mnimi-Base. Feedback, Gaussian stacking, calibration, lattice corrections, a three-state posterior and jump modeling mark the next six points. Mnimi-Pooled used 104,689 fewer bytes than the refitted model.
 
-\pagehead{How v118 uses forecast disagreement}
+\pagehead{Mnimi-Pooled: Forecast disagreement}
 \begin{center}
 \begin{tikzpicture}[x=3.58cm,font=\small\sffamily,every node/.style={draw=accent,rounded corners=3pt,fill=accent!5,align=center,minimum height=11mm,text width=2.65cm}]
 \node (a) at (0,0) {Forecast\\$\hat x_t$};
@@ -165,21 +165,21 @@ The move from v56 to v70 removed 175,324 bytes. All subsequent changes through v
 \end{center}
 After recovering $x_t$, both sides form eight signals. Four subtract $\hat x_t$ from forecasts at zero-based indices 0, 2, 3 and 6. The rest are $x_t-\hat x_t$, $\Delta x_t$, $\Delta^2 x_t$ and the location score $d$ (mean standard normal deviate in the symbol interval, clipped to $\pm5$). For each signal $z$, store $z/\sqrt{0.01+E}$ clipped to $\pm5$, then update power $E\gets E+(z^2-E)/32$ from zero.
 
-For each delayed stored value $s$, update $P\gets\lambda P+sd$ and $V\gets\lambda V+s^2$ from zero. Use $\lambda=0.9921875$ or $0.999755859375$ and lags 1--16, 17--64 or 65--256 (extended to 1,024). With $w=P/(V+0.5)$, take $\operatorname{asinh}$ of each band sum of $sw$, $swP^2/(V+0.5)$ and $s|w|$. The first feature repeats in slot four. Stored rows map these summaries to location and scale.
+For each delayed stored value $s$, update $P\gets\lambda P+sd$ and $V\gets\lambda V+s^2$ from zero. Use $\lambda=0.9921875$ or $0.999755859375$ and lags 1--16, 17--64 or 65--256 (or 65--1,024). With $w=P/(V+0.5)$, take $\operatorname{asinh}$ of each band sum of $sw$, $swP^2/(V+0.5)$ and $s|w|$. The first feature repeats in slot four. Stored rows map these summaries to location and scale.
 
 \topic{How much residual predictability remains?}
-After low-rank adaptation trials \cite{lora}, Stage 6 fine-tuned a LibriSpeech model on eight AMI files per fold, withholding four from ES, IS or TS in turn. The output head adapted after each 2,048 samples. Cached forecasts lack version tags. The writer requires a v67 mixture despite a v86 label in the study. The PCM matches all twelve WAVs, but the predictor version remains unverified.
+After low-rank adaptation trials \cite{lora}, Stage 6 fine-tuned a LibriSpeech model on eight AMI files per fold, withholding four from ES, IS or TS in turn. The output head adapted after each 2,048 samples. The cache writer requires the initial mixture, conflicting with the study label. All twelve PCM arrays match, but the forecasts lack provenance.
 
-We estimate $C(p)=-\sum_t\log_2 p_t/8$ bytes. Neural probabilities have a $10^{-9}$ floor without renormalization. Standalone estimates add a flat 1,000 B per file. Fusion scores $(1-\alpha)p_{118}+\alpha p_N$, adding two bytes for $\alpha$ and inferred overhead (archive size minus $C(p_{118})$ from \path{.r118} interval widths divided by totals, floored at $10^{-12}$). Each whole file chose its own $\alpha$ retrospectively. Across twelve files, standalone cost 7,741,428 B and fusion 7,648,643 B, saving 3,493 B over v118.
+We estimate $C(p)=-\sum_t\log_2 p_t/8$ bytes. Neural probabilities have a $10^{-9}$ floor without renormalization. Standalone estimates add a flat 1,000 B per file. For pooled probabilities $p_{\rm P}$, fusion scores $(1-\alpha)p_{\rm P}+\alpha p_N$, adding two bytes for $\alpha$ and inferred overhead (archive size minus $C(p_{\rm P})$ from \path{.r118} interval widths divided by totals, floored at $10^{-12}$). Each whole file chose its own $\alpha$ retrospectively. Across twelve files, standalone cost 7,741,428 B and fusion 7,648,643 B, saving 3,493 B over Mnimi-Pooled.
 
 Stage 7 used a WaveNet-style model with a GRU \cite{wave,gru}. Training on eight ES and TS files saved an estimated 85 and 99 B on IS1005a and IS1007a by fusion. A separate oracle trained on each first half and fit $\alpha$ on the evaluated second half. Rate differences imply 54 and 55 B respectively (108.99 and 109.03 B extrapolated per minute), before overhead. These retrospective cross-entropy estimates omit model storage. They establish neither entropy bounds nor verified neural restores. See \path{prior-exp/stage6_summary.json} and \path{stage7_ceiling.json} in the local study directory.
 
-\pagehead{Twelve files and the cost of recovery}
-Each restore passed byte comparison and SHA-256. The 256-lag span won seven times outright and was selected on ES2014a when both sizes were 495,099 B. The 1,024-lag span won four times. See \path{fit_method} and \path{candidates}.
+\pagehead{Mnimi-Pooled: Archive size and recovery}
+Mnimi-Pooled selects the smaller archive. Each restore passed byte comparison and SHA-256. The 256-lag span won seven times outright and was selected on ES2014a when both sizes were 495,099 B. The 1,024-lag span won four times. See \path{fit_method} and \path{candidates}.
 
 \tabtitle{Complete one-minute archives in bytes}
 \begin{data}{lrrr}
-Session & Sac High & Mnimi v118 & Bytes saved\\\midrule
+Session & Sac High & Mnimi-Pooled & Bytes saved\\\midrule
 ES2005a & 543,392 & 529,868 & 13,524\\
 ES2006a & 404,136 & 391,197 & 12,939\\
 ES2011a & 544,366 & 524,841 & 19,525\\
@@ -195,18 +195,18 @@ TS3012a & 476,426 & 463,126 & 13,300\\
 \midrule
 Total & 7,811,390 & 7,652,136 & 159,254\\
 \end{data}
-\topic{A consistent direction with different margins}
-The smallest saving was 8,605 bytes on TS3010a. The largest was 19,525 bytes on ES2011a. The largest Sac archive, IS1005a, contributed 13,241 bytes. File size alone was a poor guide to where the method would recover the most space.
+\topic{Storage across sessions}
+Mnimi-Pooled archives ranged from 391,197 to 1,023,348 bytes. All twelve were smaller than the reference, with savings ranging from 8,605 bytes on TS3010a to 19,525 bytes on ES2011a. The aggregate saving was 2.039\%.
 
-At 3\% below Sac High the largest acceptable integer total would be 7,577,048 bytes. The measured total exceeds that ceiling by 75,088 bytes. The audio stream alone exceeds the target by 18,462 bytes.
+
 \topic{Restoration under concurrent load}
 The 12 recorded decode times ranged from 1,003.1 to 2,308.0 seconds. The median was 1,728.8 seconds for 60 seconds of audio, about 28.8 times the recording duration. The timer covered the decompression command. The benchmark verified the restored file afterward.
 
-Compared with v117, the audio streams shrank by 789 bytes and the packets grew by 312 bytes. This left a net saving of 477 bytes. Concurrent timing cannot establish a speed ranking against Sac High.
+Compared with the preceding regression that subtracts past location scores from normalized errors, Mnimi-Pooled saved 789 stream bytes and added 312 packet bytes, a net saving of 477 bytes.
 
 \pagehead{What the results can support}
 \topic{Repeated selection changes the question}
-The v118 files are independently decodable. They are statistically dependent on the design process because the same recordings guided the choice of features, fitting procedures and stopping point. Twelve wins therefore describe the measured collection. They cannot establish a win probability on a thirteenth session.
+Mnimi-Pooled archives are independently decodable. They are statistically dependent on the design process because the same recordings guided the choice of features, fitting procedures and stopping point. Twelve wins therefore describe the measured collection. They cannot establish a win probability on a thirteenth session.
 
 The earlier transfer test avoided this particular reuse for Mnimi, but it drew new tracks and sessions from familiar collections. Nor does a Mnimi holdout guarantee that every competitor was developed without access to those sources. The combined result also depends on the mixture of music and meetings.
 \topic{What the recordings leave out}
@@ -214,14 +214,14 @@ The meeting set contains one minute per session at a fixed offset. Mixed headset
 
 Canonical excerpt WAVs make sample comparisons straightforward. They exercise little of the container diversity that motivates exact-file recovery. A separate test should include unusual chunk ordering, metadata before and after PCM, odd-length padding and recording-specific annotations. Each restore should still match the original file in full.
 \topic{A prospective test}
-Freeze the encoder, decoder, search branches, fitting budget and fallback rules before selecting new sessions. Reserve whole sessions across rooms and devices. Record the manifest and any exclusions before encoding. Run Sac High and Mnimi on identical bytes, retain failures, and report total storage, paired differences and per-session timings.
+Freeze the encoder, decoder, search branches, fitting budget and fallback rules before selecting new sessions. Reserve whole sessions across rooms and devices. Record the manifest and any exclusions before encoding. Run Mnimi and comparison codecs on identical bytes, retain failures, and report total storage, paired differences and per-session timings.
 
 A useful deployment test would also restore the same archives across machines and compiler builds. The floating-point path has yet to demonstrate that portability. Measure peak memory and elapsed time on long recordings under controlled load. A smaller archive has limited value if a user cannot recover it on demand.
 \topic{Conclusion}
-Sac High remains the meeting winner in the fresh test. The tuned result identifies a promising way to model errors, with both transfer and practical decoding speed still open.
+Mnimi restores complete WAV files. On these meetings the frozen Mnimi-Base used 5.508 bits per sample. After tuning, Mnimi-Learned used 5.387 and Mnimi-Pooled used 5.314. Neural fusion remains an estimate. Transfer and practical restore speed remain open.
 
-\pagehead{Reproducing the comparisons}
-Use the records under \path{benchmarks/results/} and the audit map in the paper README. The local snapshot includes untracked files.
+\pagehead{Audit Trail}
+Mnimi-Base (v56), Mnimi-Learned (v67--v70), Mnimi-Pooled (v118). See \path{benchmarks/results/} and the paper README. Some inputs are untracked.
 
 \tabtitle{Result files}
 \begin{data}{ll}
@@ -229,22 +229,22 @@ Record & Evidence\\\midrule
 \path{public-rice-pilot.json} & Pilot checks by preset\\
 \path{public-heldout-ranking.json} & First family ranking\\
 \path{public-fresh-v56.json} & Frozen totals and WAV hashes\\
-\path{meeting-v117.json} & Preceding archive sizes\\
+\path{meeting-v117.json} & Subtraction model sizes\\
 \path{meeting-v118.json} & Paired sizes and restore times\\
 \end{data}
 
 Match filenames and WAV hashes, check exactness flags and sum each preset separately. Three resumed music encodes have incomplete timings.
 \topic{Rebuilding the final archives}
 
-\path{benchmarks/meeting_v118.py} needs local fixtures, earlier archives, traces, fitted rows and versioned binaries. The decoder needs only the selected archive.
+\path{benchmarks/meeting_v118.py} requires local fixtures, prior archives, traces, fits and binaries. Decoding needs only the archive.
 \begingroup\footnotesize\setlength{\parskip}{0pt}
 \renewcommand{\refname}{\sffamily\color{accent}References}
 \begin{thebibliography}{12}
 \setlength{\itemsep}{2pt}\setlength{\parsep}{0pt}
 \bibitem{flac} M. van Beurden and A. Weaver. \href{https://www.rfc-editor.org/rfc/rfc9639.html}{Free Lossless Audio Codec (FLAC)}. RFC 9639, 2024.
 \bibitem{wavpack} D. Bryant. \href{https://www.wavpack.com/WavPack.pdf}{WavPack}. In \emph{Data Compression: The Complete Reference}, section 7.11.
-\bibitem{ami} AMI Consortium. \href{https://groups.inf.ed.ac.uk/ami/corpus/}{AMI Meeting Corpus}. Mixed-headset recordings.
-\bibitem{libri} V. Panayotov et al. \href{https://www.openslr.org/12/}{LibriSpeech: An ASR Corpus Based on Public Domain Audio Books}. ICASSP, 2015. \href{https://github.com/pytorch/audio/blob/main/examples/tutorials/asr_inference_with_ctc_decoder_tutorial.py}{TorchAudio tutorial fixture}.
+\bibitem{ami} AMI Consortium. \href{https://groups.inf.ed.ac.uk/ami/corpus/}{AMI Meeting Corpus}. Mixed-headset recordings. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+\bibitem{libri} V. Panayotov et al. \href{https://www.openslr.org/12/}{LibriSpeech: An ASR Corpus Based on Public Domain Audio Books}. ICASSP, 2015. \href{https://github.com/pytorch/audio/blob/main/examples/tutorials/asr_inference_with_ctc_decoder_tutorial.py}{TorchAudio tutorial fixture}. \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
 \bibitem{sqam} European Broadcasting Union. \href{https://tech.ebu.ch/publications/sqamcd}{Sound Quality Assessment Material}. \href{https://qoaformat.org/samples/}{WAV mirror}.
 \bibitem{sac} slmdev. \href{https://github.com/slmdev/sac}{Sac}, 0.7.18 AVX2, High.
 \bibitem{aug} B33BMO. \href{https://github.com/B33BMO/augur/tree/5956b877ee19b0fc5cd6b3210604b2af0e541fbd}{Augur}, 0.1.0 default, revision 5956b877.

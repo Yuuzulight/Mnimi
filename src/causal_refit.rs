@@ -2357,7 +2357,7 @@ fn decode_meeting_distribution(
     output: &mut Vec<u8>,
 ) -> Option<()> {
     let (parameters, input) = distribution_parameters(input, count, layout)?;
-    reconstruct_distributed_meeting(parameters, input, count, layout, output, 68, None)
+    reconstruct_distributed_meeting(&parameters, input, count, layout, output, 68, None)
 }
 
 struct DistributionParameters<'a> {
@@ -2388,7 +2388,7 @@ fn distribution_parameters(
 }
 
 fn reconstruct_distributed_meeting(
-    parameters: DistributionParameters,
+    parameters: &DistributionParameters,
     body: &[u8],
     count: usize,
     layout: u8,
@@ -2456,6 +2456,9 @@ fn reconstruct_distributed_meeting(
     };
     let body = if coding >= 88 {
         let (mut pairs, mut tail) = crate::meeting_pairs::Pairs::read_version(body, coding)?;
+        if regime.as_ref().is_some_and(|r| r.compensated_burg) {
+            pairs.use_compensated_burg()?;
+        }
         if regime.as_ref().is_some_and(|r| r.cross) {
             tail = pairs
                 .mixture
@@ -2570,7 +2573,7 @@ fn reconstruct_distributed_meeting(
     let total = distribution_total(coding >= 70);
     for at in 0..count {
         let forecast = bank.forecast(&samples, selectors[at / width]);
-        let intervals = context.predict(&model, &samples, forecast, temperatures.get(at));
+        let intervals = context.predict(model, &samples, forecast, temperatures.get(at));
         // Capture the prior before the gate learns the current symbol.
         if let Some(mix) = calibration
             .as_mut()
@@ -2802,15 +2805,27 @@ fn decode_packed_meeting_distribution(
     if !trailing.is_empty() {
         return None;
     }
-    reconstruct_distributed_meeting(
-        parameters,
-        entropy,
-        count,
-        layout,
-        output,
-        if coding == 72 { 71 } else { coding },
-        regime,
-    )
+    // v117/v118 have no math-profile tag. Preserve every successful native
+    // decode. Only these regime records may retry with legacy Burg rounding.
+    // Each attempt builds fresh adaptive state and must consume the exact
+    // range stream before publishing PCM. Archive digest checks still apply.
+    let retry = regime.as_ref().filter(|r| r.subtract).cloned();
+    let mut reconstruct = |profile| {
+        reconstruct_distributed_meeting(
+            &parameters,
+            entropy,
+            count,
+            layout,
+            output,
+            if coding == 72 { 71 } else { coding },
+            profile,
+        )
+    };
+    reconstruct(regime).or_else(|| {
+        let mut profile = retry?;
+        profile.compensated_burg = true;
+        reconstruct(Some(profile))
+    })
 }
 
 pub(crate) fn recode_feedback(input: &[u8], pcm: &[u8], spec: Option<&[u8]>) -> Option<Vec<u8>> {

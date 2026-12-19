@@ -243,6 +243,11 @@ pub(crate) struct Pairs {
 }
 
 impl Pairs {
+    pub(crate) fn use_compensated_burg(&mut self) -> Option<()> {
+        self.burg.as_mut()?.compensated = true;
+        Some(())
+    }
+
     pub(crate) fn read_version(mut data: &[u8], version: u8) -> Option<(Self, &[u8])> {
         if version == 100 {
             let (coeff, rest) = data.split_first_chunk::<7>()?;

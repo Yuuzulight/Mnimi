@@ -4,7 +4,9 @@ use crate::meeting_stack::{normal, quantile};
 const T: u64 = 1 << 30;
 const N: u64 = T - 65536;
 const P: u64 = 1 << 24;
+#[derive(Clone)]
 pub(crate) struct Regime {
+    pub(crate) compensated_burg: bool,
     pub(crate) pooled: bool,
     pub(crate) subtract: bool,
     pub(crate) trust: bool,
@@ -38,6 +40,7 @@ impl Regime {
         let shift = 1 + (id & 7) * 2;
         let prior = P >> (2 + ((id >> 3) & 3) * 2);
         Some(Self {
+            compensated_burg: false,
             pooled: false,
             subtract: false,
             trust: false,

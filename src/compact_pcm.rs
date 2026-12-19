@@ -16,6 +16,12 @@
 //! count pairs of feature index (0..=191) and signed i8 coefficient scaled
 //! by 2^(-shift). The first count's high two bits select a 256 (0) or
 //! 1024 (1) sample span. Other modes are invalid.
+//!
+//! For v117 and v118 regime records with Burg features, legacy encoders
+//! may differ in binary32 asinh rounding. If native reconstruction fails,
+//! retry once from the initial state with the compensated transform in
+//! meeting_burg::compensated_asinh. Both profiles require exact range
+//! termination and the same whole-WAV SHA-256.
 use super::{CAUSAL_REFIT, END, MAGIC_V101, RAW, codebook, invalid};
 use std::io::{self, Read};
 

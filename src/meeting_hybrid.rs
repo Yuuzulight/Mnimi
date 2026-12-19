@@ -322,7 +322,7 @@ mod tests {
             h.predict(0);
             h.observe(i, T / 4, T / 2);
         }
-        for j in 0..4 {
+        for j in [0usize, 1, 2, 3] {
             let v = |i: usize| h.history[i][j];
             assert_eq!(v(543), (9. * (v(542) + v(544)) - v(540) - v(546)) / 16.);
         }

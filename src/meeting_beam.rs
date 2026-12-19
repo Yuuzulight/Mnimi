@@ -76,8 +76,8 @@ impl Track {
                 Filter::new()
             } else {
                 let mut f = self.filters[best].clone();
-                for j in 0..k {
-                    f.cov[j][j] += self.reset;
+                for (j, row) in f.cov.iter_mut().take(k).enumerate() {
+                    row[j] += self.reset;
                 }
                 f
             };

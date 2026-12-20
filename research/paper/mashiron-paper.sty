@@ -1,0 +1,45 @@
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{mashiron-paper}[2026/12/20 v1 Mashiron Labs Technical Reports]
+\RequirePackage[a4paper,hmargin=24mm,vmargin=23mm,headheight=22pt,headsep=12pt,footskip=30pt]{geometry}
+\RequirePackage{lmodern,booktabs,tabularx,colortbl,fancyhdr,microtype,amsmath,pgfplots,titlesec}
+\definecolor{MLInk}{HTML}{2B2F55}
+\definecolor{MLMuted}{HTML}{555963}
+\definecolor{MLAccent}{HTML}{4B5290}
+\definecolor{MLTint}{HTML}{F3F1FB}
+\definecolor{MLRule}{HTML}{B8B8B8}
+\RequirePackage[colorlinks,allcolors=MLAccent]{hyperref}
+\pgfplotsset{compat=1.18,mlpaper/.style={width=\linewidth,height=7cm,
+ axis lines=left,axis line style={MLRule},ymajorgrids,grid style={MLRule!55},
+ tick label style={font=\small\sffamily,text=MLMuted},label style={font=\small\sffamily\bfseries}}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7pt}
+\setlength{\emergencystretch}{2em}
+\linespread{1.18}
+\setcounter{secnumdepth}{0}
+\titleformat{\section}{\LARGE\sffamily\bfseries\color{MLInk}}{}{0pt}{}
+\titleformat{\subsection}{\large\sffamily\bfseries\color{MLAccent}}{}{0pt}{}
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titlespacing*{\subsection}{0pt}{12pt}{3pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{MLAccent}Mashiron Labs Technical Reports}
+\fancyfoot[R]{\sffamily\bfseries\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{MLRule}\leaders\hrule height .5pt\hfill}}
+\let\footrule\headrule
+\AtBeginDocument{\color{MLInk}\arrayrulecolor{MLRule}}
+% Report number, date, title, short title, subject, keywords
+\newcommand{\MLMakeTitle}[6]{%
+ \hypersetup{pdftitle={#3},pdfauthor={Mashiron Labs},pdfcreator={Mashiron Labs},
+ pdfsubject={#5. Report #1, #2. CC BY 4.0},pdfkeywords={#6}}%
+ \fancyhead[R]{\small\sffamily\color{MLMuted}#1\quad / \quad #2}
+ \fancyfoot[L]{\small\sffamily\color{MLMuted}#4\quad / \quad Mashiron Labs}
+ {\raggedright\Huge\sffamily\bfseries #3\par}
+ {\sffamily\color{MLMuted}Mashiron Labs\quad #1\quad #2\quad
+ \href{https://creativecommons.org/licenses/by/4.0/}{Report licensed CC BY 4.0}\par}}
+\newcommand{\MLNote}[1]{\par\begingroup\setlength{\fboxsep}{10pt}%
+ \colorbox{MLTint}{\parbox{\dimexpr\linewidth-2\fboxsep}{\sffamily\color{MLInk}#1}}\par\endgroup}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}{>{\raggedleft\arraybackslash}X}
+\newenvironment{MLTable}[1]{\par\small\renewcommand{\arraystretch}{1.25}%
+ \tabularx{\linewidth}{#1}\toprule\rowcolor{MLTint}}{\bottomrule\endtabularx\par}
+\newcommand{\MLCaption}[2]{\refstepcounter{#1}\par{\small\sffamily\bfseries
+ \csname #1name\endcsname~\csname the#1\endcsname.\enspace #2\par}\nobreak}

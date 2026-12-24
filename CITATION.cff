@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+message: "If you use Mnimi, please cite the technical report below."
+type: software
+title: Mnimi
+authors:
+  - name: Mashiron Labs
+license: MIT
+repository-code: https://github.com/Yuuzulight/Mnimi
+url: https://mashironlabs.com/mnimi/
+preferred-citation:
+  type: report
+  title: "Mnimi: Byte-Exact Lossless Archiving of WAV Audio"
+  authors:
+    - name: Mashiron Labs
+  institution:
+    name: Mashiron Labs
+  number: ML-TR-2026-03
+  year: 2026
+  date-published: "2026-12-20"
+  doi: 10.5281/zenodo.25441819
+  license: CC-BY-4.0

@@ -10,7 +10,7 @@ thread_local! {
 pub extern "C" fn alloc(len: usize) -> *mut u8 {
     dealloc();
     BUFFER.with_borrow_mut(|buf| {
-        if len == 0 || !crate::fits_wasm_limit(len as u64) || buf.try_reserve_exact(len).is_err() {
+        if len == 0 || len > crate::memory::WASM_LIMIT || buf.try_reserve_exact(len).is_err() {
             return std::ptr::null_mut();
         }
         buf.resize(len, 0);

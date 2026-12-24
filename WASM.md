@@ -37,9 +37,12 @@ invalidates the previous pointer. Refresh memory views after calls that can
 grow memory. A null return signals failure and clears the buffer.
 A successful empty restore has a nonzero pointer and zero length.
 
-Input and declared restore size are each limited to 512 MiB (536,870,912 bytes).
-Website policy calls for a separate 500 MB ceiling and a warning above 250 MB.
-Compression
-uses the fixed predictor (version 1) and may produce a larger archive than
-the input. Allow room for both buffers and codec scratch space. Memory
-exhaustion can trap. For large recordings use the native streaming API.
+Input, archive output and restored bytes are each limited to 512 MiB
+(536,870,912 bytes). Website policy calls for a separate 500 MB ceiling and
+a warning above 250 MB. The fixed predictor (version 1) can produce an
+archive larger than the WAV. Compression returns null if framing or payload
+would push the archive past the module's input limit.
+
+The output writer reserves capacity fallibly and caps growth at the limit.
+Allow room for both buffers and codec scratch space. Scratch allocation
+failure can still trap. For large recordings use the native streaming API.

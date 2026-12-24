@@ -24,6 +24,7 @@ function run(input, operation) {
     return copy;
 }
 
+assert.equal(api.alloc(512 * 1024 * 1024 + 1), 0);
 assert.equal(api.alloc(0xffffffff), 0);
 assert.equal(run(Buffer.from('bad'), api.compress), null);
 const archive = run(wav, api.compress);

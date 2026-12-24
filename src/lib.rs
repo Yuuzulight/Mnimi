@@ -2579,3 +2579,27 @@ fn read_archive(
         range_blocks,
     })
 }
+
+#[cfg(target_arch = "wasm32")]
+mod wasm;
+
+/// Encode a complete WAV using the default fixed predictor.
+pub fn compress_wav_bytes(wav: &[u8]) -> io::Result<Vec<u8>> {
+    let mut archive = Vec::new();
+    encode(&mut io::Cursor::new(wav), &mut archive, false)?;
+    Ok(archive)
+}
+
+/// Restore the original bytes only after full archive validation.
+/// Use streaming decode for large files. The Wasm API limits output to 128 MiB.
+pub fn decompress_mnimi_bytes(mut archive: &[u8]) -> io::Result<Vec<u8>> {
+    #[cfg(target_arch = "wasm32")]
+    if let Some(size) = archive.get(8..16)
+        && u64::from_le_bytes(size.try_into().unwrap()) > wasm::LIMIT as u64
+    {
+        return Err(io::Error::other("Wasm output limit exceeded"));
+    }
+    let mut wav = Vec::new();
+    decode(&mut archive, &mut wav)?;
+    Ok(wav)
+}

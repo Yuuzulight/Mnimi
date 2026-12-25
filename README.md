@@ -25,3 +25,7 @@ Use `compress --adaptive` to try shorter blocks where they save bytes. The archi
 The optional [Google Drive archive workflow](docs/drive-archive.md) batch-compresses finalized WAV recordings, verifies uploads, and restores files by archive ID. The Rust codec and its CLI run offline.
 
 See the [format specification](docs/specification/v1.md), [architecture notes](docs/architecture.md), [codec research](docs/research/meeting-codec-comparison.md), and [benchmark instructions](benchmarks/README.md).
+
+## License
+
+Mnimi is available under the [Mashiron License, Version 1.0](LICENSE) (`Mashiron-1.0`). Commercial use is permitted subject to the license terms. Keep the license and [NOTICE](NOTICE) with redistributed copies and prominently identify modified files. Third-party AI training requires prior express written permission from Mashiron Labs.

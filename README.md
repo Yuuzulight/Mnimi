@@ -1,6 +1,14 @@
 # Mnimi
 
+[Browser Studio](https://mashironlabs.com/mnimi/) · [WebAssembly](WASM.md) · [Zenodo DOI 10.5281/zenodo.25441819](https://doi.org/10.5281/zenodo.25441819) · [Mashiron-1.0](LICENSE)
+
 Mnimi is a local, speech-oriented lossless audio codec written in Rust. It archives integer PCM WAV as `.mnimi` and restores the complete original file byte for byte, including unknown RIFF chunks, padding, and trailing bytes.
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mnimi-architecture-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/mnimi-architecture-light.svg">
+  <img src="docs/assets/mnimi-architecture-light.svg" width="760" alt="Mnimi predicts PCM samples and entropy-codes residuals into a .mnimi archive. Restore verifies the whole file with SHA-256. Browser Studio uses the zero-import Rust WebAssembly codec.">
+</picture>
 
 ## Build and run
 

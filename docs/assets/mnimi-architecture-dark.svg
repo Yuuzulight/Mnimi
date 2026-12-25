@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 190" width="760" height="190" role="img" aria-labelledby="title desc">
+  <title id="title">Mnimi lossless WAV archiving</title>
+  <desc id="desc">The codec can use decorrelation and residual coding or store raw blocks. Browser Studio uses the version 1 fixed predictor.</desc>
+  <rect width="760" height="190" rx="12" fill="#0d1117"/>
+  <g fill="#151d27" stroke="#384758">
+    <rect x="12.5" y="12.5" width="165" height="102" rx="8"/>
+    <rect x="202.5" y="12.5" width="165" height="102" rx="8"/>
+    <rect x="392.5" y="12.5" width="165" height="102" rx="8"/>
+    <rect x="582.5" y="12.5" width="165" height="102" rx="8"/>
+    <rect x="12.5" y="126.5" width="735" height="51" rx="8"/>
+  </g>
+  <g fill="none" stroke="#61dcca" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M184 64h12m-5-5 5 5-5 5 M374 64h12m-5-5 5 5-5 5 M564 64h12m-5-5 5 5-5 5"/>
+    <path d="M77 38v4m6-9v14m6-20v26m6-19v12m6-16v20m6-17v14m6-9v4"/>
+    <path d="M268 49l10-15 12 9 12-15 M268 36l10 9 12-12 12 15" />
+    <path d="M459 30h32m-32 7h15m6 0h11m-32 7h7m6 0h19m-32 7h20"/>
+    <path d="M651 28h28v6h-28z M653 34v18h24V34 M660 42l4 4 7-8"/>
+    <rect x="28" y="142" width="26" height="20" rx="3"/>
+    <path d="M28 148h26m-21-3h1m4 0h1"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Consolas, monospace" fill="#edf3fa">
+    <g text-anchor="middle" font-size="14" font-weight="bold">
+      <text x="95" y="77">WAV input</text>
+      <text x="285" y="77">Prediction</text>
+      <text x="475" y="77">Entropy coding</text>
+      <text x="665" y="77">.mnimi archive</text>
+      <g fill="#b5c5d6" font-size="12" font-weight="normal">
+        <text x="95" y="98">Integer PCM</text>
+        <text x="285" y="98">+ decorrelation</text>
+        <text x="475" y="98">Rice residuals</text>
+        <text x="665" y="98">Bit-exact restore</text>
+      </g>
+    </g>
+    <text x="68" y="157" font-size="14" font-weight="bold">Browser Studio</text>
+    <path d="M214.5 137v30 M480.5 137v30" stroke="#384758"/>
+    <g font-size="12">
+      <text x="232" y="148">Pure Rust · wasm32 · zero imports</text>
+      <text x="232" y="166" fill="#b5c5d6">Fixed predictor (v1)</text>
+      <text x="498" y="148">Whole-file SHA-256 verification</text>
+      <text x="498" y="166" fill="#b5c5d6">Use a Web Worker for large inputs</text>
+    </g>
+  </g>
+</svg>

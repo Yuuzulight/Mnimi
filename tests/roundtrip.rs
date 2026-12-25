@@ -788,3 +788,16 @@ fn concurrent_publication_of_same_archive_keeps_one_complete_copy() {
     );
     restore(&source, &fs::read(dir.path().join("input.mnimi")).unwrap());
 }
+
+#[test]
+fn memory_api_matches_stream_and_rejects_corruption() {
+    let wav = wave(1, 2, &[0; 4096], false);
+    let mut expected = Vec::new();
+    encode(&mut Cursor::new(&wav), &mut expected, false).unwrap();
+    let mut archive = mnimi::compress_wav_bytes(&wav).unwrap();
+    assert_eq!(archive, expected);
+    assert_eq!(mnimi::decompress_mnimi_bytes(&archive).unwrap(), wav);
+    *archive.last_mut().unwrap() ^= 1;
+    assert!(mnimi::decompress_mnimi_bytes(&archive).is_err());
+    assert!(mnimi::compress_wav_bytes(b"bad").is_err());
+}

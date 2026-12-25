@@ -2579,3 +2579,9 @@ fn read_archive(
         range_blocks,
     })
 }
+
+#[cfg(target_arch = "wasm32")]
+mod wasm;
+
+mod memory;
+pub use memory::{compress_wav_bytes, decompress_mnimi_bytes};
